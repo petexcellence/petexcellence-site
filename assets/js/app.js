@@ -80,31 +80,31 @@ document.querySelectorAll('[data-como]').forEach(b=>b.addEventListener('click',(
 function saudeTxt(){if(state.doenca!=='Sim')return state.doenca||'';const l=[...document.querySelectorAll('#doencas button[aria-pressed="true"]')].map(b=>b.textContent);
  let t='Sim'+(l.length?': '+l.join(', '):'');if(state.saudeComo==='consulta')t+=' (explicar na consulta)';const d=$('saudeDesc').value.trim();if(state.saudeComo==='desc'&&d)t+=' – '+d;return t}
 const CAT={
- consulta_hc:{n:'Consulta em horário comercial',G:[0,0,1],P:[0,0,1],B:[0,0,1]},
- consulta_fh:{n:'Consulta fora do horário comercial',G:[1,30,1],P:[1,30,1],B:[1,0,1]},
- vac_can_ad:{n:'Vacina múltipla canina adulto',G:[1,0,1],P:[1,0,1],B:[1,30,1]},
- vac_can_fi:{n:'Vacina múltipla canina filhote',G:[3,0,1],P:[3,0,1],B:[3,0,1]},
+ consulta_hc:{n:'Consulta clínica geral (horário comercial)',G:[0,0,1],P:[0,0,1],B:[0,0,1]},
+ consulta_fh:{n:'Consulta de plantão (fora do horário comercial)',G:[1,30,1],P:[1,30,1],B:[1,0,1]},
+ vac_can_ad:{n:'Vacina polivalente canina – adulto (dose anual)',G:[1,0,1],P:[1,0,1],B:[1,30,1]},
+ vac_can_fi:{n:'Vacina polivalente canina – filhote (esquema inicial)',G:[3,0,1],P:[3,0,1],B:[3,0,1]},
  antirrabica:{n:'Vacina antirrábica',G:[1,0,1],P:[1,0,1],B:[1,0,1]},
- vac_fel_ad:{n:'Vacina quádrupla felina adulto',G:[1,0,1],P:[1,0,1],B:[1,0,1]},
- vac_fel_fi:{n:'Vacina quádrupla felina filhote',G:[2,0,1],P:[2,0,1],B:[2,0,1]},
+ vac_fel_ad:{n:'Vacina polivalente felina – adulto (dose anual)',G:[1,0,1],P:[1,0,1],B:[1,0,1]},
+ vac_fel_fi:{n:'Vacina polivalente felina – filhote (esquema inicial)',G:[2,0,1],P:[2,0,1],B:[2,0,1]},
  unha:{n:'Corte de unha',G:[0,0,1],P:[0,0,1],B:[0,0,1]},
  med_amb:{n:'Medicação ambulatorial',G:[4,30,1],P:[4,30,1],B:[4,90,1]},
  sedacao:{n:'Sedação',P:[1,30,1],B:[1,0,1]},
- hemograma:{n:'Hemograma',P:[4,30,1],B:[4,30,1],ex:1},
+ hemograma:{n:'Hemograma completo',P:[4,30,1],B:[4,30,1],ex:1},
  creatinina:{n:'Creatinina',P:[4,30,1],B:[4,30,1],ex:1},
  ureia:{n:'Ureia',P:[4,30,1],B:[4,30,1],ex:1},
  glicose:{n:'Glicose',P:[1,30,1],B:[1,30,1],ex:1},
- fa:{n:'Fosfatase alcalina',P:[1,30,1],B:[1,30,1],ex:1},
- proteinas:{n:'Proteínas e frações',P:[1,30,1],B:[1,30,1],ex:1},
+ fa:{n:'Fosfatase alcalina (FA)',P:[1,30,1],B:[1,30,1],ex:1},
+ proteinas:{n:'Proteínas totais e frações',P:[1,30,1],B:[1,30,1],ex:1},
  ggt:{n:'GGT',P:[1,30,1],B:[1,30,1],ex:1},
- alt:{n:'ALT',P:[1,30,1],B:[1,30,1],ex:1},
- ast:{n:'AST',P:[1,30,1],B:[1,30,1],ex:1},
- eas:{n:'Urina (EAS)',P:[1,30,1],B:[1,30,1],ex:1},
- copro:{n:'Fezes (coproparasitológico)',P:[1,30,1],B:[1,30,1],ex:1},
- pressao:{n:'Aferição de pressão',P:[1,90,1],B:[1,30,1]},
- internacao:{n:'Internação com medicação (diária)',P:[4,90,1],B:[4,0,1]},
- semi:{n:'Adicional semi-intensiva (diária)',B:[2,120,1]},
- tartaro:{n:'Limpeza de tártaro com anestesia',P:[1,120,1],B:[1,30,1]},
+ alt:{n:'ALT (TGP)',P:[1,30,1],B:[1,30,1],ex:1},
+ ast:{n:'AST (TGO)',P:[1,30,1],B:[1,30,1],ex:1},
+ eas:{n:'Urinálise (EAS)',P:[1,30,1],B:[1,30,1],ex:1},
+ copro:{n:'Coproparasitológico (fezes)',P:[1,30,1],B:[1,30,1],ex:1},
+ pressao:{n:'Aferição de pressão arterial',P:[1,90,1],B:[1,30,1]},
+ internacao:{n:'Diária de internação + medicação de internação',P:[4,90,1],B:[4,0,1]},
+ semi:{n:'Semi-intensivo (diária adicional)',B:[2,120,1]},
+ tartaro:{n:'Tartarectomia (limpeza de tártaro) com anestesia',P:[1,120,1],B:[1,30,1]},
  cir_hc:{n:'Cirurgia eletiva da lista + anestesia (horário comercial)',P:[1,120,1],B:[1,120,1]},
  cir_fh:{n:'Cirurgia + anestesia fora do horário comercial',P:[1,120,.4],B:[1,120,.4]},
  reembolso:{n:'Reembolso (informe o valor em R$ na quantidade)',B:[500,150,1],valor:1}
@@ -114,7 +114,7 @@ const NAO_COBRE='Quimioterapia, diálise, UTI, transfusão de sangue (no Black, 
 function escH(x){return String(x==null?'':x).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]))}
 const LOGO_CV='assets/img/logo-pet-excellence-sm.webp',FOTO_CV='assets/img/tutora-e-golden-thumb.webp';
 // ===== Contrato visual Pet Excellence (versão 2026.10) – usado na página de vendas e no sistema =====
-const CV_VERSAO='2026.10c';
+const CV_VERSAO='2026.12a'; // 01/12/2026: nomes das coberturas iguais à tabela do Univet 360 (mesmas coberturas, quantidades e carências)
 function cvEsc(x){return String(x==null?'':x).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]))}
 function cvBrl(v){return 'R$ '+Number(v||0).toFixed(2).replace('.',',')}
 function cvData(d){return d?String(d).slice(0,10).split('-').reverse().join('/'):'—'}
