@@ -381,3 +381,8 @@ $('comprar').addEventListener('click',async()=>{
  if(r.erro){$('err').textContent=r.erro;$('err').hidden=false;$('err').scrollIntoView({block:'center'});return}
  venda={id:r.id,token:r.token,forma:r.forma};caixaCodigo(r.email)});
 fillRacas();render();pagBox();modo('compra');
+// Contrato atualizado aberto pelo app Pet Excellence 360 (?contrato=Gold|Platinum|Black): modelo da versão atual, sem dados pessoais na URL (CEO, 01/12/2026)
+(function(){try{const p=new URLSearchParams(location.search).get('contrato');if(!/^(Gold|Platinum|Black)$/.test(p||''))return;state.pick=p;render();
+ const d=cvDadosPagina(null);Object.assign(d,{valor:null,bonus:false,numero:'o mesmo do seu plano',tutor:'',cpf:'',end:'',cep:'',tel:'',email:'',pet:'',especie:'',raca:'',sexo:'',idade:null,peso:''});
+ $('dlgCorpo').innerHTML='<p style="margin:0 0 8px;font-size:14px">Contrato atualizado · versão '+CV_VERSAO+'. Sua mensalidade e as carências já cumpridas continuam as mesmas.</p><iframe id="cvFrame" title="Contrato atualizado" style="width:100%;height:70vh;border:0;background:#E9EEF7"></iframe>';
+ $('cvFrame').srcdoc=cvHTML(d,CAT,NAO_COBRE,LOGO_CV,FOTO_CV);try{$('dlgContrato').showModal()}catch(_){$('dlgContrato').setAttribute('open','')}}catch(e){}})();
