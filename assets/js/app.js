@@ -80,31 +80,31 @@ document.querySelectorAll('[data-como]').forEach(b=>b.addEventListener('click',(
 function saudeTxt(){if(state.doenca!=='Sim')return state.doenca||'';const l=[...document.querySelectorAll('#doencas button[aria-pressed="true"]')].map(b=>b.textContent);
  let t='Sim'+(l.length?': '+l.join(', '):'');if(state.saudeComo==='consulta')t+=' (explicar na consulta)';const d=$('saudeDesc').value.trim();if(state.saudeComo==='desc'&&d)t+=' – '+d;return t}
 const CAT={
- consulta_hc:{n:'Consulta clínica geral (horário comercial)',G:[0,0,1],P:[0,0,1],B:[0,0,1]},
- consulta_fh:{n:'Consulta de plantão (fora do horário comercial)',G:[1,30,1],P:[1,30,1],B:[1,0,1]},
- vac_can_ad:{n:'Vacina polivalente canina – adulto (dose anual)',G:[1,0,1],P:[1,0,1],B:[1,30,1]},
- vac_can_fi:{n:'Vacina polivalente canina – filhote (esquema inicial)',G:[3,0,1],P:[3,0,1],B:[3,0,1]},
- antirrabica:{n:'Vacina antirrábica',G:[1,0,1],P:[1,0,1],B:[1,0,1]},
- vac_fel_ad:{n:'Vacina polivalente felina – adulto (dose anual): quádrupla (Feline 4) sem custo, ou quíntupla com FeLV abatendo o valor da quádrupla – só 1 quíntupla por ciclo',G:[1,0,1],P:[1,0,1],B:[1,0,1]},
- vac_fel_fi:{n:'Vacina polivalente felina – filhote (esquema inicial): quádrupla (Feline 4) sem custo, ou quíntupla com FeLV abatendo o valor da quádrupla – só 1 quíntupla por ciclo',G:[2,0,1],P:[2,0,1],B:[2,0,1]},
- unha:{n:'Corte de unha',G:[0,0,1],P:[0,0,1],B:[0,0,1]},
- med_amb:{n:'Medicação ambulatorial',G:[4,30,1],P:[4,30,1],B:[4,90,1]},
+ consulta_hc:{n:'Consulta clínica 1 (horário comercial)',G:[0,0,1],P:[0,0,1],B:[0,0,1]},
+ consulta_fh:{n:'Atendimento de emergência (consulta) – fora do horário comercial',G:[1,30,1],P:[1,30,1],B:[1,0,1]},
+ vac_can_ad:{n:'Vacina V10 – Recombitek C8 ou V8 – adulto (dose anual)',G:[1,0,1],P:[1,0,1],B:[1,30,1]},
+ vac_can_fi:{n:'Vacina V10 – Recombitek C8 ou V8 – filhote (esquema inicial)',G:[3,0,1],P:[3,0,1],B:[3,0,1]},
+ antirrabica:{n:'Vacina antirrábica – Rabisin',G:[1,0,1],P:[1,0,1],B:[1,0,1]},
+ vac_fel_ad:{n:'Vacina – Feline v4 – adulto (dose anual), sem custo; ou quíntupla com FeLV (Purevax) abatendo o valor da Feline v4 – só 1 quíntupla por ciclo',G:[1,0,1],P:[1,0,1],B:[1,0,1]},
+ vac_fel_fi:{n:'Vacina – Feline v4 – filhote (esquema inicial), sem custo; ou quíntupla com FeLV (Purevax) abatendo o valor da Feline v4 – só 1 quíntupla por ciclo',G:[2,0,1],P:[2,0,1],B:[2,0,1]},
+ unha:{n:'Procedimento – Corte de unha',G:[0,0,1],P:[0,0,1],B:[0,0,1]},
+ med_amb:{n:'Procedimento – Medicação Ambulatorial',G:[4,30,1],P:[4,30,1],B:[4,90,1]},
  sedacao:{n:'Sedação',P:[1,30,1],B:[1,0,1]},
- hemograma:{n:'Hemograma completo',P:[4,30,1],B:[4,30,1],ex:1},
- creatinina:{n:'Creatinina',P:[4,30,1],B:[4,30,1],ex:1},
- ureia:{n:'Ureia',P:[4,30,1],B:[4,30,1],ex:1},
- glicose:{n:'Glicose',P:[1,30,1],B:[1,30,1],ex:1},
- fa:{n:'Fosfatase alcalina (FA)',P:[1,30,1],B:[1,30,1],ex:1},
- proteinas:{n:'Proteínas totais e frações',P:[1,30,1],B:[1,30,1],ex:1},
- ggt:{n:'GGT',P:[1,30,1],B:[1,30,1],ex:1},
- alt:{n:'ALT (TGP)',P:[1,30,1],B:[1,30,1],ex:1},
- ast:{n:'AST (TGO)',P:[1,30,1],B:[1,30,1],ex:1},
- eas:{n:'Urinálise (EAS)',P:[1,30,1],B:[1,30,1],ex:1},
- copro:{n:'Coproparasitológico (fezes)',P:[1,30,1],B:[1,30,1],ex:1},
+ hemograma:{n:'Exame – Hemograma',P:[4,30,1],B:[4,30,1],ex:1},
+ creatinina:{n:'Exame – Creatinina',P:[4,30,1],B:[4,30,1],ex:1},
+ ureia:{n:'Exame – Ureia',P:[4,30,1],B:[4,30,1],ex:1},
+ glicose:{n:'Exame – Glicose',P:[1,30,1],B:[1,30,1],ex:1},
+ fa:{n:'Exame – Fosfatase Alcalina',P:[1,30,1],B:[1,30,1],ex:1},
+ proteinas:{n:'Exame – Proteínas e Frações',P:[1,30,1],B:[1,30,1],ex:1},
+ ggt:{n:'Exame – GGT',P:[1,30,1],B:[1,30,1],ex:1},
+ alt:{n:'Exame – TGP (ALT)',P:[1,30,1],B:[1,30,1],ex:1},
+ ast:{n:'Exame – TGO (AST)',P:[1,30,1],B:[1,30,1],ex:1},
+ eas:{n:'Exame – EAS',P:[1,30,1],B:[1,30,1],ex:1},
+ copro:{n:'Exame – Coproparasitológico',P:[1,30,1],B:[1,30,1],ex:1},
  pressao:{n:'Aferição de pressão arterial',P:[1,90,1],B:[1,30,1]},
- internacao:{n:'Diária de internação + medicação de internação',P:[4,90,1],B:[4,0,1]},
+ internacao:{n:'Internação – Diária de internação + Internação – Medicação de internação (sempre juntas)',P:[4,90,1],B:[4,0,1]},
  semi:{n:'Semi-intensivo (diária adicional)',B:[2,120,1]},
- tartaro:{n:'Tartarectomia (limpeza de tártaro) com anestesia',P:[1,120,1],B:[1,30,1]},
+ tartaro:{n:'Tartarectomia (tratamento periodontal) com anestesia',P:[1,120,1],B:[1,30,1]},
  cir_hc:{n:'Cirurgia eletiva da lista + anestesia (horário comercial)',P:[1,120,1],B:[1,120,1]},
  cir_fh:{n:'Cirurgia + anestesia fora do horário comercial',P:[1,120,.4],B:[1,120,.4]},
  reembolso:{n:'Reembolso (informe o valor em R$ na quantidade)',B:[500,150,1],valor:1}
@@ -114,7 +114,7 @@ const NAO_COBRE='Quimioterapia, diálise, UTI, transfusão de sangue (no Black, 
 function escH(x){return String(x==null?'':x).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]))}
 const LOGO_CV='assets/img/logo-pet-excellence-sm.webp',FOTO_CV='assets/img/tutora-e-golden-thumb.webp';
 // ===== Contrato visual Pet Excellence (versão 2026.10) – usado na página de vendas e no sistema =====
-const CV_VERSAO='2026.12j'; // 03/12/2026: cirurgias do Anexo com os nomes da tabela nova (cobertura igual). Antes: 03/12/2026: acerto do cancelamento = 80% do que falta do ano no 1º ano, 50% depois (só se usou além de consulta/vacina/unha)
+const CV_VERSAO='2026.12k'; // 03/12/2026: nomes iguais aos da tabela 360/SimplesVet (cirurgias, internação + medicação vinculadas, tartarectomia); nódulo até 5 cm; miíase comum e grau avançado; retirada de berne. Antes 2026.12j: 03/12/2026: cirurgias do Anexo com os nomes da tabela nova (cobertura igual). Antes: 03/12/2026: acerto do cancelamento = 80% do que falta do ano no 1º ano, 50% depois (só se usou além de consulta/vacina/unha)
 // anterior: '2026.12h'; // 03/12/2026: reajuste técnico RETIRADO (CEO: não faremos para ninguém)
 // anterior: '2026.12g'; // 03/12/2026: reajuste técnico (custo > 50% das mensalidades do plano, até 10%, aviso 30 dias, cancelar sem multa)
 // anterior: '2026.12f'; // 03/12/2026: anestesia do plano só para as cirurgias cobertas
@@ -213,7 +213,7 @@ table{width:100%;border-collapse:collapse;font-size:9px}th{background:#13288A;co
  ${foot(3)}</div>
 
 <div class="pg">${head(4)}
- ${t!=='G'?card('shield','Cirurgias eletivas cobertas','Platinum e Black · 1 por ano de contrato, escolhida entre estas',`<p>Correção de oto-hematoma · redução de prolapso retal (sutura em bolsa) · dermorrafia (sutura de ferida) · amputação de dígito (dedo) · orquiectomia (castração de macho) · ovariossalpingo-histerectomia – OSH (castração de fêmea) · cesariana · cistotomia · herniorrafia umbilical · mastectomia total unilateral · nodulectomia de pele (nódulo de até 3 cm) · desbridamento de ferida · limpeza cirúrgica de miíase e berne · retirada de espinhos de ouriço-cacheiro.</p><p><b>A anestesia do plano vale somente para as cirurgias cobertas pelo plano</b> (esta lista e a limpeza de tártaro). Anestesia para outros procedimentos é particular.</p>`):''}
+ ${t!=='G'?card('shield','Cirurgias eletivas cobertas','Platinum e Black · 1 por ano de contrato, escolhida entre estas',`<p>Correção de oto-hematoma · Redução de prolapso retal (sutura em bolsa) · Dermorrafia (sutura de ferida) – simples · Amputação de dígito (falange) – simples · Orquiectomia – cão ou gato · Ovariossalpingo-histerectomia (OSH) eletiva – cadela ou gata · Cesariana · Cistotomia · Herniorrafia umbilical · Mastectomia total unilateral – cadela (vinculada à OSH) ou gata · Nodulectomia – simples (até 2 cm) ou intermediária (2 a 5 cm) · Desbridamento cirúrgico · Procedimento – Limpeza de Miíase (inclusive grau avançado) · Procedimento – Retirada de berne · Procedimento – Retirada espinho (Ouriço cacheiro).</p><p class="small">Nomes iguais aos da tabela da clínica (versão 2026.12k). Contratos anteriores: mesmas cirurgias, agora com estes nomes; nódulo coberto até 5 cm e miíase em qualquer grau.</p><p><b>A anestesia do plano vale somente para as cirurgias cobertas pelo plano</b> (esta lista e a limpeza de tártaro). Anestesia para outros procedimentos é particular.</p>`):''}
  ${card('money','Tabela de mensalidades','Anexo II · faixas: jovem até 6 anos e 11 meses · adulto 7 a 11 anos e 11 meses · sênior 12 anos ou mais',`<table><tr><th>Plano</th><th>Porte</th><th>Jovem</th><th>Adulto</th><th>Sênior</th></tr><tr><td>Gold</td><td>até 15 kg</td><td>R$ 69,90</td><td>R$ 89,90</td><td>R$ 109,90</td></tr><tr><td>Platinum</td><td>até 15 kg</td><td>R$ 89,90</td><td>R$ 129,90</td><td>R$ 149,90</td></tr><tr><td>Platinum</td><td>acima de 15 kg</td><td>R$ 129,90</td><td>R$ 159,90</td><td>R$ 169,90</td></tr><tr><td>Black</td><td>até 15 kg</td><td>R$ 289,90</td><td>R$ 339,90</td><td>R$ 399,90</td></tr><tr><td>Black</td><td>acima de 15 kg</td><td>R$ 349,90</td><td>R$ 419,90</td><td>R$ 489,90</td></tr></table><p class="small">Valores vigentes até o reajuste de julho. Gold não atende pets acima de 15 kg.</p>`)}
 ${card('chat','Perguntas rápidas','Respostas curtas, conforme este contrato',`<div class="g2" style="gap:6px 14px"><p><b>Posso usar no dia em que contratar?</b><br>Sim, após a ativação: consultas em horário comercial, vacinas e corte de unha.</p><p><b>Meu pet passou mal à noite. Está coberto?</b><br>O plano cobre a consulta de urgência (o primeiro atendimento). <b>O plano não cobre o semi-intensivo</b>${t==='B'?' (no Black, só as diárias previstas no Anexo I)':''}: ele é particular, assim como a hemogasometria e os exames ou procedimentos fora da tabela, sempre com orçamento antes. Internação só conforme a tabela do seu plano e com as mensalidades em dia.</p><p><b>Meu gato pode tomar a vacina com FeLV (quíntupla)?</b><br>Sim. O plano cobre a quádrupla (Feline 4) sem custo; na quíntupla, abatemos o valor da quádrupla e você paga só a diferença. Vale para 1 quíntupla por ciclo de 12 meses.</p><p><b>Como sei se algo está coberto?</b><br>Pergunte no WhatsApp ou na recepção. Você recebe por escrito antes.</p><p><b>Posso trocar de plano?</b><br>Para maior, a qualquer momento (carências novas contam da troca). Para menor, na renovação.</p><p><b>Meu cartão foi recusado. E agora?</b><br>Você recebe um link para atualizar ou pagar por Pix. Até 15 dias o plano segue ativo.</p><p><b>Como peço um relatório do meu plano?</b><br>Pelo WhatsApp: enviamos carências, saldo, histórico e economia em PDF.</p></div>`)}
  <section class="aceite"><h2>${cvIcon('sign',18)} Aceite e assinatura</h2>
