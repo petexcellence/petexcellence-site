@@ -156,6 +156,7 @@ h1,h2,h3{font-weight:800}
 .eco{margin-top:22px;background:linear-gradient(160deg,rgba(52,211,153,.12),rgba(11,92,115,.25));border:1px solid rgba(52,211,153,.45);border-radius:22px;padding:22px}.eco h3{margin:0 0 4px;font:800 22px Inter}.eco-s{font-size:13px;color:var(--m);margin:4px 0 10px}.eco table{width:100%;border-collapse:collapse;font-size:14.5px}.eco td{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.08)}.eco td:last-child{text-align:right;white-space:nowrap;font-weight:600}.eco tr.t td{font-weight:700;border-bottom:0}.eco tr.pl td{color:var(--c)}.eco-b{margin:12px 0 4px;text-align:center;font:600 18px Inter}.eco-b b{display:block;font:800 40px Inter;color:var(--ok)}
 @media(max-width:600px){.acn{grid-template-columns:1fr 1fr 1fr;gap:8px}.acn b{font-size:22px}.acn span{font-size:11px}.eco{padding:16px}.eco table{font-size:13px}.eco-b b{font-size:32px}}
 #h1t{display:grid}#h1t .h1f{grid-area:1/1;opacity:0;transition:opacity 1s}#h1t .h1f.on{opacity:1}
+.envp{display:inline-block;line-height:1.4;margin:14px 0 0;background:rgba(10,37,51,.75);border:1px solid rgba(127,211,230,.35);border-radius:99px;padding:7px 14px;font-size:13.5px;color:var(--t)}.envp b{color:var(--c)}#env-f{margin:0 0 12px}
 #dlg-cob{width:min(760px,96vw);max-height:90vh;padding:0;border:0;border-radius:20px;background:#0F3446;color:var(--t)}#dlg-cob::backdrop{background:rgba(0,0,0,.6)}
 .cb-t{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.12);background:#0F3446}.cb-t b{font:800 20px Inter}
 .cb-c{padding:16px 20px 20px}.cb-c h4{margin:18px 0 8px;font:700 15px Inter;color:var(--c)}.cb-c table{width:100%;border-collapse:collapse;font-size:13.5px}.cb-c th{text-align:left;color:var(--m);font-weight:600;padding:6px;border-bottom:1px solid rgba(255,255,255,.15)}.cb-c td{padding:7px 6px;border-bottom:1px solid rgba(255,255,255,.07)}.cb-c td:nth-child(n+2),.cb-c th:nth-child(n+2){text-align:center;white-space:nowrap}
@@ -181,6 +182,7 @@ h1,h2,h3{font-weight:800}
   <div class="checks"><span><i>✓</i>Sem guias</span><span><i>✓</i>Sem ligar para operadora</span><span><i>✓</i>Sem esperar aprovação</span><span><i>✓</i>Tudo no mesmo lugar, 24 h</span><span class="ok2"><i>✓</i>Aceitamos pets com doenças</span></div>
  </div>
  <a class="bt" href="#simular" id="bt-sim">Simular meu plano · 3 toques <span style="font-size:20px">→</span></a>
+ <p class="envp oculto" id="env-h"></p>
 </section>
 </div>
 
@@ -206,7 +208,7 @@ h1,h2,h3{font-weight:800}
   <div class="passos"><div class="ps on"></div><div class="ps"></div></div>
   <div class="resumo"><span id="rs-plano">Plano</span><b id="rs-valor">R$ 0,00/mês</b></div>
   <form class="pa" data-p="1" id="form-dados" autocomplete="on" novalidate>
-   <p class="pre oculto" id="pre-ok"></p>
+   <p class="pre oculto" id="pre-ok"></p><p class="envp oculto" id="env-f"></p>
    <div class="campo"><label>Seu nome completo</label><input id="f-nome" name="name" autocomplete="name" placeholder="Como no documento"></div>
    <div class="g2"><div class="campo"><label>CPF</label><input id="f-cpf" name="cpf" inputmode="numeric" autocomplete="on" placeholder="000.000.000-00"></div><div class="campo"><label>WhatsApp</label><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(27) 99999-9999"></div></div>
    <div class="campo"><label>E-mail (o código de assinatura chega aqui)</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="seu@email.com"></div>
@@ -372,5 +374,5 @@ h1,h2,h3{font-weight:800}
 <dialog id="dlg-ctr"><div class="dlg-t"><b>Modelo do contrato</b><span class="ctr-pl"><button type="button" data-p="Gold">Gold</button><button type="button" data-p="Platinum">Platinum</button><button type="button" data-p="Black">Black</button></span><button id="ctr-pdf" class="bt sec" type="button">⬇ PDF</button><button id="dlg-x" class="bt sec" type="button">Fechar</button></div><iframe id="ctr-frame" title="Contrato"></iframe></dialog>
 <a class="classica" href="classica.html">versão anterior da página</a>
 <script src="assets/js/contrato360.js?v=1"></script>
-<script src="assets/js/venda360.js?v=8"></script>
+<script src="assets/js/venda360.js?v=9"></script>
 </body></html>

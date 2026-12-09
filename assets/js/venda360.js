@@ -134,7 +134,7 @@ $('f-nasc').addEventListener('change',()=>{const d=$('f-nasc').value,t=$('nasc-t
 $('lk-asaas').addEventListener('click',e=>{e.preventDefault();$('asaas-txt').classList.toggle('oculto')});
 // link pessoal enviado pelo 360 (?c=): cadastro já preenchido
 (async function(){const c=new URLSearchParams(location.search).get('c');if(!c)return;const r=await post({acao:'cliente',c});if(!r.ok){return}
- CLI.c=c;CLI.cpf=r.cpf;const put=(id,v)=>{if(v&&!$(id).value){$(id).value=v;$(id).dispatchEvent(new Event('input',{bubbles:true}))}};
+ CLI.c=c;CLI.cpf=r.cpf;mostraEnvio(r.vendedor||(()=>{const v=new URLSearchParams(location.search).get('v')||'';return /^[A-Za-z]{3,20}$/.test(v)?v.charAt(0)+v.slice(1).toLowerCase():''})());const put=(id,v)=>{if(v&&!$(id).value){$(id).value=v;$(id).dispatchEvent(new Event('input',{bubbles:true}))}};
  put('f-nome',r.nome);put('f-email',r.email);put('f-tel',r.tel);if(r.cpf){$('f-cpf').value=r.cpf;$('f-cpf').addEventListener('focus',function(){if(this.value===CLI.cpf){this.value='';CLI.cpf='#'}},{once:true})}
  if(r.cep){$('f-cep').value=r.cep.replace(/(\d{5})(\d)/,'$1-$2');cepUlt=r.cep}if(r.end){$('f-end').value=r.end;$('cep-txt').className='dica ok';$('cep-txt').textContent='✓ Endereço do seu cadastro. Confira e informe o número.'}else buscaCep();
  const pets=r.pets||[];const escolhe=pt=>{CLI.raca=pt.r;CLI.kg=pt.kg;$('f-pet').value=pt.n||'';if(/^m/i.test(pt.s||''))$('f-sexo').value='Macho';else if(/^f/i.test(pt.s||''))$('f-sexo').value='Fêmea';
@@ -149,3 +149,7 @@ $('lk-asaas').addEventListener('click',e=>{e.preventDefault();$('asaas-txt').cla
  if(!(S.esp&&S.faixa!==null&&S.porte)){mostra('compra')}
  setTimeout(()=>{const alvo=S.esp&&S.faixa!==null&&S.porte?'resultado':'simular';document.getElementById(alvo).scrollIntoView({behavior:'smooth',block:'start'})},400)})();
 document.querySelectorAll('#clinica .galeria>div').forEach(g=>{g.style.cursor='pointer';g.title='Conheça a Univet Vitória';g.addEventListener('click',()=>window.open('https://www.univetvitoria.com.br/','_blank','noopener'))});
+
+// nome de quem enviou o link (colaborador logado no 360) – CEO 09/12/2026
+function mostraEnvio(nome){if(!nome)return;const h='💬 Link enviado por <b>'+cvEsc(nome)+'</b>, da equipe Univet Vitória';['env-h','env-f'].forEach(id=>{$(id).innerHTML=h;$(id).classList.remove('oculto')})}
+(function(){const q=new URLSearchParams(location.search);if(q.get('c'))return;const v=(q.get('v')||'').trim();if(/^[A-Za-zÀ-ú]{3,20}$/.test(v))mostraEnvio(v.charAt(0).toUpperCase()+v.slice(1).toLowerCase())})();
