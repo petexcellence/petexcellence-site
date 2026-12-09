@@ -1,0 +1,91 @@
+
+const P={Gold:{p:[69.90,89.90,109.90],g:null,tag:'Saúde do dia a dia',it:['Consultas ilimitadas em horário comercial','Vacinas do ano','Medicação ambulatorial','Corte de unha'],cb:'Consulta + vacinas do ano no particular passam de R$ 600; no Gold estão incluídas.'},
+ Platinum:{p:[89.90,129.90,149.90],g:[129.90,159.90,169.90],tag:'O mais escolhido',it:['Tudo do Gold','Exames de sangue, urina e fezes','Internação com medicação','Limpeza de tártaro','Cirurgia eletiva com anestesia'],cb:'Uma internação de 48 h no particular custa a partir de R$ 1.460; no Platinum está incluída, após a carência.'},
+ Black:{p:[289.90,339.90,399.90],g:[349.90,419.90,489.90],tag:'Cobertura completa',it:['Tudo do Platinum','2 diárias de semi-intensivo por ano','Reembolso de até R$ 500 por ano','Urgência fora do horário sem carência'],cb:'Para quem quer tranquilidade total: semi-intensivo e reembolso em qualquer clínica.'}};
+const S={esp:null,faixa:null,porte:null,plano:null,pag:'cartao',passo:1};
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function preco(n){const x=P[n];if(S.porte==='g'){return x.g?x.g[S.faixa]:null}return x.p[S.faixa]}
+function mostra(id){const e=document.getElementById(id);if(e.classList.contains('oculto')){e.classList.remove('oculto');e.classList.add('surge')}}
+function rola(id){setTimeout(()=>document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'}),120)}
+document.querySelectorAll('[data-q]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.op');if(!b)return;g.querySelectorAll('.op').forEach(o=>o.classList.remove('on'));b.classList.add('on');const q=g.dataset.q,v=b.dataset.v;
+ if(q==='pag'){S.pag=v;document.getElementById('pag-txt').textContent=v==='pix'?'Hoje: adesão + 1ª mensalidade por Pix, com confirmação na hora. As próximas chegam por link.':'Hoje: adesão + 1ª mensalidade. Depois, a mensalidade cai sozinha no cartão. Pagamento pela página segura do Asaas.';return}
+ S[q]=q==='faixa'?+v:v;
+ if(q==='esp'){mostra('q-idade');document.getElementById('q-idade').querySelector('label').textContent='2. Que idade '+(v==='Gato'?'o seu gato':'o seu cão')+' tem?'}
+ if(q==='faixa'){mostra('q-porte')}
+ if(q==='porte'||(S.esp&&S.faixa!==null&&S.porte)){if(S.esp&&S.faixa!==null&&S.porte){planos();mostra('resultado');mostra('compra');if(q==='porte')rola('resultado')}}
+}));
+function planos(){const rec=S.faixa===2?'Black':'Platinum';if(!S.plano||!preco(S.plano))S.plano=rec;
+ const el=document.getElementById('planos');el.innerHTML='';
+ Object.keys(P).forEach(n=>{const v=preco(n),d=document.createElement('div');d.className='pl'+(n===rec?' rec':'')+(n===S.plano?' esc':'')+(v?'':' off');
+  d.innerHTML=(n===rec?'<span class="tg">RECOMENDADO</span>':'')+'<h3>'+n+'</h3><div class="prova">'+P[n].tag+'</div>'+(v?'<div class="pr">'+brl(v)+'<small>/mês</small></div><div class="dia">'+brl(v/30)+' por dia</div>':'<div class="pr" style="font-size:18px">Só até 15 kg</div>')+'<ul>'+P[n].it.map(i=>'<li>'+i+'</li>').join('')+'</ul><div class="cb">'+P[n].cb+'</div>';
+  if(v)d.addEventListener('click',()=>{S.plano=n;planos();atualiza()});el.appendChild(d)});
+ document.getElementById('res-t').textContent='Planos para '+(S.esp==='Gato'?'o seu gato':'o seu cão')+' · '+['até 6 anos','7 a 11 anos','12 anos ou mais'][S.faixa];
+ atualiza()}
+function atualiza(){const v=preco(S.plano);const ex={Gold:'consultas e vacinas do ano',Platinum:'uma internação de 48 h',Black:'internação e semi-intensivo'}[S.plano];
+ const part={Gold:600,Platinum:1460,Black:2600}[S.plano];
+ document.getElementById('econ').innerHTML='<div><div class="prova">Só com '+ex+' no particular, você gastaria a partir de</div><b>'+brl(part)+'</b> <span class="prova">· no '+S.plano+' o ano custa '+brl(v*12)+'</span></div><button class="bt" id="bt-quero">Quero o '+S.plano+'</button>';
+ document.getElementById('bt-quero').addEventListener('click',abreCompra);
+ ['rs','br'].forEach(k=>{document.getElementById(k+'-plano').textContent='Pet Excellence '+S.plano+' · '+(S.esp==='Gato'?'gato':'cão');document.getElementById(k+'-valor').textContent=brl(v)+'/mês'});
+ document.getElementById('barra').classList.add('on')}
+function abreCompra(){mostra('compra');rola('compra')}
+new IntersectionObserver(es=>es.forEach(e=>document.getElementById('barra').style.visibility=e.isIntersecting?'hidden':'visible'),{threshold:.05}).observe(document.getElementById('compra'));
+document.getElementById('br-bt').addEventListener('click',abreCompra);
+function passo(n){S.passo=n;document.querySelectorAll('.pa').forEach(p=>p.classList.toggle('oculto',+p.dataset.p!==n));document.querySelectorAll('.ps').forEach((s,i)=>s.classList.toggle('on',i<(n>1?2:1)));}
+
+
+
+
+
+document.getElementById('f-cep').addEventListener('input',async e=>{const c=e.target.value.replace(/\D/g,'');if(c.length!==8)return;document.getElementById('c-end').classList.remove('oculto');try{const r=await fetch('https://viacep.com.br/ws/'+c+'/json/');const j=await r.json();if(!j.erro)document.getElementById('c-end').classList.remove('oculto');document.getElementById('f-end').value=[j.logradouro,j.bairro,j.localidade+'/'+j.uf].filter(Boolean).join(', ')}catch(_){}});
+
+document.getElementById('bt-sim').addEventListener('click',()=>{const b=document.getElementById('simular');setTimeout(()=>{b.classList.remove('pisca');void b.offsetWidth;b.classList.add('pisca')},500)});
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.querySelectorAll('[data-n]').forEach(n=>{const f=+n.dataset.n,suf=n.dataset.s||'';let v=0;const st=Math.max(1,Math.ceil(f/40));const t=setInterval(()=>{v=Math.min(f,v+st);n.textContent=v.toLocaleString('pt-BR')+(v>=f?suf:'');if(v>=f)clearInterval(t)},30)});o.unobserve(e.target)}),{threshold:.3}).observe(document.querySelector('.nums4'));
+
+const SL=[...document.querySelectorAll(".topo .fundo")];let sk=0;setInterval(()=>{SL[sk].classList.remove("on");sk=(sk+1)%SL.length;SL[sk].classList.add("on")},6000);
+(function(){const SC=[...document.querySelectorAll('.demo .sc')],D=document.getElementById('dedo'),fone=document.querySelector('.demo'),BL=[...document.querySelectorAll('.bl li[data-b]')];
+const ir=n=>{SC.forEach((x,i)=>x.classList.toggle('on',i===n));BL.forEach(l=>l.classList.toggle('ativo',+l.dataset.b===({1:1,2:2,3:3,4:3})[n]))};
+const mover=(el,dx,dy)=>{const r=el.getBoundingClientRect(),f=fone.getBoundingClientRect();D.style.left=(r.left-f.left+(dx||r.width/2)-19)+'px';D.style.top=(r.top-f.top+(dy||r.height/2)-19)+'px'};
+const toque=el=>{D.classList.add('tap');el&&el.classList.add('tap');setTimeout(()=>{D.classList.remove('tap');el&&el.classList.remove('tap')},260)};
+const fora=()=>{D.style.top='110%'};const w=ms=>new Promise(r=>setTimeout(r,ms));
+setInterval(()=>{const c=document.getElementById('dcod');if(!c)return;c.classList.add('troca');setTimeout(()=>{const n=String(Math.floor(100000+Math.random()*899999));c.textContent=n.slice(0,3)+' '+n.slice(3);c.classList.remove('troca')},250)},3000);
+async function roda(){for(;;){ir(0);fora();await w(2200);const card={getBoundingClientRect:()=>{const f=fone.getBoundingClientRect();return{left:f.left+20,top:f.top+f.height*.31,width:f.width-40,height:60}},classList:{add(){},remove(){}}};mover(card);await w(800);toque(null);await w(400);
+ir(1);fora();await w(5200);
+ir(2);await w(900);const bp=document.getElementById('btp');mover(bp);await w(800);toque(bp);await w(1600);fora();await w(1200);
+ir(3);await w(900);const eh=document.getElementById('exh');mover(eh);await w(800);toque(eh);await w(400);
+ir(4);fora();await w(4200);}}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)ir(1);else roda();})();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// ---- venda de verdade (mesmo sistema da página anterior) ----
+const API='https://gestao.univetvitoria.com.br/api/venda-plano',FX=['até 6 anos','de 7 a 11 anos','12 anos ou mais'];
+const $=id=>document.getElementById(id);let venda=null;
+const dig=x=>String(x||'').replace(/\D/g,'');
+function vend(){try{const q=new URLSearchParams(location.search).get('v');if(q){const c=q.trim().toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,20);if(c)localStorage.setItem('pe360_vend',c);return c}return localStorage.getItem('pe360_vend')||''}catch(_){return ''}}
+function teste(){try{return (new URLSearchParams(location.search).get('teste')||'').replace(/[^a-f0-9]/gi,'').slice(0,40)}catch(_){return ''}}
+vend();if(teste()){const b=document.createElement('div');b.textContent='Modo teste do CEO – valor simbólico de R$ 5,00 por mensalidade';b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:9999;background:#FBBF24;color:#111;font:600 13px Inter,sans-serif;text-align:center;padding:6px';document.body.appendChild(b)}
+function dados(aceite){const v=preco(S.plano);return {plano:S.plano,valor:v?v.toFixed(2):'',especie:S.esp==='Gato'?'Gato':'Cão',faixa:FX[S.faixa],porte:S.porte==='g'?'acima de 15 kg':'até 15 kg',tutor:$('f-nome').value.trim(),tel:$('f-tel').value.trim(),cpf:$('f-cpf').value.trim(),email:$('f-email').value.trim(),cep:$('f-cep').value.trim(),end:$('f-end').value.trim(),num:$('f-num').value.trim(),pet:$('f-pet').value.trim(),sexo:$('f-sexo').value,raca:'',nasc:'',kg:'',anos:'',sim:new Date().toLocaleDateString('sv-SE'),aceite:aceite||'',pag:S.pag==='pix'?'Pix hoje':'Cartão de crédito',vend:vend(),teste:teste(),saude:'',como:'página 360',ind:''}}
+function dadosContrato(c,aceite){return {numero:'(definido na ativação)',plano:c.plano,tutor:c.tutor,cpf:c.cpf,end:[c.end,c.num].filter(Boolean).join(', '),cep:c.cep,tel:c.tel,email:c.email,pet:c.pet,especie:c.especie,raca:c.raca,sexo:c.sexo,idade:null,peso:'',saude:'',valor:preco(c.plano),bonus:false,sim:c.sim,aceite:aceite?{quando:aceite,canal:'página de vendas · código por e-mail'}:null}}
+function abreContrato(e){e&&e.preventDefault();if(!S.plano){S.plano='Platinum'}if(S.faixa===null){S.faixa=0;S.porte='p';S.esp='Cão'}
+ const d=dadosContrato(dados(''),null);$('ctr-frame').srcdoc=cvHTML(d,CAT,NAO_COBRE,LOGO_CV,FOTO_CV);try{$('dlg-ctr').showModal()}catch(_){$('dlg-ctr').setAttribute('open','')}}
+document.querySelectorAll('#bt-contrato,.lk-contrato').forEach(a=>a.addEventListener('click',abreContrato));
+$('dlg-x').addEventListener('click',()=>{try{$('dlg-ctr').close()}catch(_){$('dlg-ctr').removeAttribute('open')}});
+async function post(o){try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)});return await r.json()}catch(_){return {erro:'Sem conexão. Tente de novo ou fale com a gente no WhatsApp (27) 99224-2932.'}}}
+function erro(id,t){const e=$(id);if(!t){e.classList.add('oculto');return}e.textContent=t;e.classList.remove('oculto')}
+['f-cpf','f-tel','f-cep'].forEach(id=>$(id).addEventListener('input',e=>{let v=dig(e.target.value);if(id==='f-cpf')v=v.slice(0,11).replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');if(id==='f-tel')v=v.slice(0,11).replace(/^(\d{2})(\d)/,'($1) $2').replace(/(\d{5})(\d{1,4})$/,'$1-$2');if(id==='f-cep')v=v.slice(0,8).replace(/(\d{5})(\d)/,'$1-$2');e.target.value=v}));
+$('bt-assinar').addEventListener('click',async()=>{const c=dados(aceiteAgora()),f=[];
+ if(c.tutor.split(/\s+/).length<2)f.push('nome completo');if(dig(c.cpf).length!==11)f.push('CPF');if(dig(c.tel).length<10)f.push('WhatsApp com DDD');if(!/^\S+@\S+\.\S+$/.test(c.email))f.push('e-mail');if(!c.pet)f.push('nome do pet');if(!c.end)f.push('endereço (digite o CEP)');if(!$('f-aceite').checked)f.push('“Li e concordo”');
+ if(!S.plano||!preco(S.plano))f.push('simulação do plano');
+ if(f.length){erro('erro1','Falta: '+f.join(', ')+'.');return}erro('erro1','');
+ const b=$('bt-assinar');b.disabled=true;b.textContent='Enviando…';const r=await post({acao:'iniciar',dados:Object.assign(c,{aceite:aceiteAgora()})});b.disabled=false;b.textContent='Receber código e assinar';
+ if(r.erro){erro('erro1',r.erro);return}venda={id:r.id,token:r.token,dados:c};$('cod-txt').textContent='Enviamos 6 números para '+(r.email||c.email)+'. Olhe também o spam ou promoções.';passo(4);setTimeout(()=>{try{$('f-cod').focus()}catch(_){}},300)});
+$('f-cod').addEventListener('input',e=>{e.target.value=dig(e.target.value).slice(0,6)});
+$('bt-reenv').addEventListener('click',async e=>{e.preventDefault();if(!venda)return;const r=await post({acao:'reenviar',id:venda.id,token:venda.token});erro('erro2',r.erro||'Enviamos um novo código.')});
+$('bt-fim').addEventListener('click',async()=>{const cod=$('f-cod').value;if(cod.length!==6){erro('erro2','Digite os 6 números do código.');return}
+ const b=$('bt-fim');b.disabled=true;b.textContent='Assinando…';erro('erro2','');
+ const html=cvHTML(dadosContrato(venda.dados,aceiteAgora()),CAT,NAO_COBRE,LOGO_CV,FOTO_CV);
+ const r=await post({acao:'assinar',id:venda.id,token:venda.token,codigo:cod,html,versao:CV_VERSAO});b.disabled=false;b.textContent='Assinar contrato';
+ if(r.erro){erro('erro2',r.erro);return}
+ const v=preco(S.plano),tot=r.total||(v?2*v:0);let h='<div class="fim-ok"><b>Contrato nº '+r.numero+' assinado ✓</b><p>'+(r.enviado?'A cópia em PDF foi para o seu e-mail.':'A cópia em PDF vai chegar no seu e-mail.')+'</p>';
+ if(r.links&&r.links.adesao){const a=document.createElement('a');a.href=r.links.adesao;h+='<p>Agora é só um pagamento, na página segura do Asaas:</p><a class="bt" style="width:100%" target="_blank" rel="noopener" href="'+a.href+'">Pagar agora: adesão + 1ª mensalidade'+(tot?' ('+brl(tot)+')':'')+'</a><p style="font-size:13px;margin-top:10px">'+(r.forma==='cartao'?'No cartão, as próximas mensalidades são cobradas sozinhas todo mês. ':'')+'O plano é ativado assim que o pagamento for confirmado. O link também está no seu e-mail.</p>'}
+ else h+='<p>'+(r.aviso||'O link seguro de pagamento vai chegar em instantes.')+'</p>';
+ $('fim').innerHTML=h+'</div>';passo(5);$('fim').scrollIntoView({behavior:'smooth',block:'center'})});
