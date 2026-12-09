@@ -171,9 +171,13 @@ h1,h2,h3{font-weight:800}
 #ctr-frame{width:100%;height:calc(88vh - 58px);border:0;background:#E9EEF7}
 .classica{display:block;text-align:center;color:var(--m);font-size:12px;padding:0 0 100px}
 .fim-ok b{display:block;font-size:20px;margin-bottom:8px}.fim-ok p{color:var(--m)}
+.checks{display:grid;grid-template-columns:repeat(2,max-content);gap:9px 16px}.checks .so{grid-column:1/-1}
+@media(max-width:420px){.checks{gap:8px 10px}.checks span{font-size:13.5px}}
+@media(min-width:761px){.topo .fundo.f-fam{left:13%}.topo .fundo.f-cons{left:24%}}
+@media(max-width:760px){.topo .fundo.f-fam{background-position:24% center}.topo .fundo.f-cons{background-position:38% 35%!important}}
 </style></head><body>
 <div class="w">
-<div class="topo"><div class="fundo on" style="background-image:url(assets/img/nova/h-moca.jpg)"></div><div class="fundo" style="background-image:url(assets/img/nova/h-praia.jpg);background-position:60% 30%"></div><div class="fundo" style="background-image:url(assets/img/nova/h-familia.jpg)"></div><div class="fundo" style="background-image:url(assets/img/nova/noite.jpg);background-position:30% center"></div><div class="fundo" style="background-image:url(assets/img/nova/h-consulta.jpg);background-position:70% 35%"></div>
+<div class="topo"><div class="fundo on" style="background-image:url(assets/img/nova/h-moca.jpg)"></div><div class="fundo" style="background-image:url(assets/img/nova/h-praia.jpg);background-position:60% 44%"></div><div class="fundo f-fam" style="background-image:url(assets/img/nova/h-familia.jpg)"></div><div class="fundo" style="background-image:url(assets/img/nova/noite.jpg);background-position:30% center"></div><div class="fundo f-cons" style="background-image:url(assets/img/nova/h-consulta.jpg);background-position:70% 35%"></div>
 <header><div class="logo"><span class="tile">360</span><span><span class="lt">Pet <span class="ex">Excellence</span> <span class="pill">360</span></span><small>PLANO DE SAÚDE PET</small></span></div><a class="wa" href="https://wa.me/5527992242932"><span class="so-pc">Dúvidas no </span>WhatsApp</a></header>
 
 <section class="hero">
@@ -181,9 +185,9 @@ h1,h2,h3{font-weight:800}
   <h1 id="h1t"><span class="h1f on">Saúde de referência,<br><b>ao seu alcance.</b></span><span class="h1f">Agora é hora de cuidar<br><b>de quem cuida de você.</b></span><span class="h1f">Aqui tudo já está<br><b>autorizado.</b></span><span class="h1f">De dia ou de noite,<br><b>ele é da família.</b></span><span class="h1f">Cuidado de verdade,<br><b>todos os dias.</b></span></h1>
   <p class="aut-hero"><b>Aqui os procedimentos já estão autorizados.</b> O que está no seu plano, o veterinário indica e faz na hora.</p>
   
-  <div class="checks"><span><i>✓</i>Sem guias</span><span><i>✓</i>Sem ligar para operadora</span><span><i>✓</i>Sem esperar aprovação</span><span><i>✓</i>Tudo no mesmo lugar, 24 h</span><span class="ok2"><i>✓</i>Aceitamos pets com doenças</span></div>
+  <div class="checks"><span><i>✓</i>Sem guias</span><span><i>✓</i>Sem ligar para operadora</span><span><i>✓</i>Sem esperar aprovação</span><span><i>✓</i>Tudo no mesmo lugar, 24 h</span><span class="ok2 so"><i>✓</i>Aceitamos pets com doenças</span></div>
  </div>
- <a class="bt" href="#simular" id="bt-sim">Simular meu plano · 3 toques <span style="font-size:20px">→</span></a>
+ <a class="bt" href="#simular" id="bt-sim">Simular meu plano · 3 toques</a>
  <p class="envp oculto" id="env-h"></p>
 </section>
 </div>
@@ -324,7 +328,7 @@ h1,h2,h3{font-weight:800}
  <div class="pls">
   <div class="card pl2" data-plano="Gold"><div class="nm">Gold</div><div class="sb">Saúde do dia a dia</div><div class="pz">a partir de <b>R$ 69,90</b>/mês</div>
    <ul><li>Consultas ilimitadas em horário comercial</li><li>Vacinas do ano</li><li>Medicação ambulatorial e corte de unha</li></ul><button class="vcob" type="button">Ver tudo que cobre, quantidades e carências ›</button><a class="bt sec" href="#simular">Simular o Gold</a></div>
-  <div class="card pl2 dest" data-plano="Platinum"><span class="tg">MAIS ESCOLHIDO</span><div class="nm">Platinum</div><div class="sb">Proteção completa</div><div class="pz">a partir de <b>R$ 89,90</b>/mês</div>
+  <div class="card pl2" data-plano="Platinum"><span class="tg">MAIS ESCOLHIDO</span><div class="nm">Platinum</div><div class="sb">Proteção completa</div><div class="pz">a partir de <b>R$ 89,90</b>/mês</div>
    <ul><li>Tudo do Gold</li><li>Exames de sangue, urina e fezes</li><li>Internação com medicação</li><li>Limpeza de tártaro e cirurgia eletiva com anestesia</li></ul><button class="vcob" type="button">Ver tudo que cobre, quantidades e carências ›</button><a class="bt" href="#simular">Simular o Platinum</a></div>
   <div class="card pl2 blk" data-plano="Black"><span class="tg tg-b">TRANQUILIDADE TOTAL</span><div class="nm">Black</div><div class="sb">O mais completo</div><div class="pz">a partir de <b>R$ 289,90</b>/mês</div>
    <ul><li>Tudo do Platinum</li><li><b>2 diárias de semi-intensivo</b> por ano</li><li><b>Reembolso de até R$ 500</b> por ano, em qualquer clínica</li><li>Urgência fora do horário sem carência</li></ul><button class="vcob" type="button">Ver tudo que cobre, quantidades e carências ›</button><a class="bt sec" href="#simular">Simular o Black</a></div>
