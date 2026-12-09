@@ -65,8 +65,36 @@ function teste(){try{return (new URLSearchParams(location.search).get('teste')||
 vend();if(teste()){const b=document.createElement('div');b.textContent='Modo teste do CEO – valor simbólico de R$ 5,00 por mensalidade';b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:9999;background:#FBBF24;color:#111;font:600 13px Inter,sans-serif;text-align:center;padding:6px';document.body.appendChild(b)}
 function dados(aceite){const v=preco(S.plano);return {plano:S.plano,valor:v?v.toFixed(2):'',especie:S.esp==='Gato'?'Gato':'Cão',faixa:FX[S.faixa],porte:S.porte==='g'?'acima de 15 kg':'até 15 kg',tutor:$('f-nome').value.trim(),tel:$('f-tel').value.trim(),cpf:$('f-cpf').value.trim(),email:$('f-email').value.trim(),cep:$('f-cep').value.trim(),end:$('f-end').value.trim(),num:$('f-num').value.trim(),pet:$('f-pet').value.trim(),sexo:$('f-sexo').value,raca:'',nasc:'',kg:'',anos:'',sim:new Date().toLocaleDateString('sv-SE'),aceite:aceite||'',pag:S.pag==='pix'?'Pix hoje':'Cartão de crédito',vend:vend(),teste:teste(),saude:'',como:'página 360',ind:''}}
 function dadosContrato(c,aceite){return {numero:'(definido na ativação)',plano:c.plano,tutor:c.tutor,cpf:c.cpf,end:[c.end,c.num].filter(Boolean).join(', '),cep:c.cep,tel:c.tel,email:c.email,pet:c.pet,especie:c.especie,raca:c.raca,sexo:c.sexo,idade:null,peso:'',saude:'',valor:preco(c.plano),bonus:false,sim:c.sim,aceite:aceite?{quando:aceite,canal:'página de vendas · código por e-mail'}:null}}
-function abreContrato(e){e&&e.preventDefault();if(!S.plano){S.plano='Platinum'}if(S.faixa===null){S.faixa=0;S.porte='p';S.esp='Cão'}
- const d=dadosContrato(dados(''),null);$('ctr-frame').srcdoc=cvHTML(d,CAT,NAO_COBRE,LOGO_CV,FOTO_CV);try{$('dlg-ctr').showModal()}catch(_){$('dlg-ctr').setAttribute('open','')}}
+let ctrPlano=null;
+function mostraContrato(){const pl=ctrPlano||S.plano||'Platinum';const sv=S.plano,sp=S.porte;S.plano=pl;if(S.faixa===null){S.faixa=0;S.porte='p';S.esp='Cão'}if(S.porte==='g'&&pl==='Gold')S.porte='p';const c=dados('');S.plano=sv;S.porte=sp;c.plano=pl;if(S.faixa===null){c.faixa=FX[0];c.porte='até 15 kg';c.especie='Cão'}
+ const d=dadosContrato(c,null);if(!d.valor){const t={Gold:69.9,Platinum:89.9,Black:289.9}[pl];d.valor=t}
+ $('ctr-frame').srcdoc=cvHTML(d,CAT,NAO_COBRE,LOGO_CV,FOTO_CV);document.querySelectorAll('.ctr-pl button').forEach(b=>b.classList.toggle('on',b.dataset.p===pl))}
+function abreDlg(id){try{$(id).showModal()}catch(_){$(id).setAttribute('open','')}}
+function fechaDlg(id){try{$(id).close()}catch(_){$(id).removeAttribute('open')}}
+function abreContrato(e,pl){e&&e.preventDefault&&e.preventDefault();ctrPlano=pl||null;mostraContrato();abreDlg('dlg-ctr')}
+document.querySelectorAll('.ctr-pl button').forEach(b=>b.addEventListener('click',()=>{ctrPlano=b.dataset.p;mostraContrato()}));
+$('ctr-pdf').addEventListener('click',()=>{try{const w=$('ctr-frame').contentWindow;w.focus();w.print()}catch(_){}});
+document.querySelectorAll('.ctr-click .card').forEach(c=>c.addEventListener('click',e=>abreContrato(e)));
+// coberturas do plano (mesma tabela do contrato – CAT)
+const CIR_PLANO='Correção de oto-hematoma · Redução de prolapso retal (sutura em bolsa) · Dermorrafia (sutura de ferida) – simples · Amputação de dígito (falange) – simples · Orquiectomia – cão ou gato · Ovariossalpingo-histerectomia (OSH) eletiva – cadela ou gata · Cesariana · Cistotomia · Herniorrafia umbilical · Mastectomia total unilateral – cadela (vinculada à OSH) ou gata · Nodulectomia – simples (até 2 cm) ou intermediária (2 a 5 cm) · Desbridamento cirúrgico · Limpeza de miíase (inclusive grau avançado) · Retirada de berne · Retirada de espinho (ouriço-cacheiro)';
+function abreCob(pl){const t=pl[0],E=cvEsc,lin=Object.values(CAT).filter(v=>v[t]);
+ const nome=v=>v.n.replace(/ \(informe.*\)$/,'');
+ const g={};lin.forEach(v=>{const c=v[t][1];(g[c]=g[c]||[]).push(nome(v).split(';')[0].replace(/, sem custo$/,'').replace(/ \(dose anual\)| \(esquema inicial\)/,'').replace(/ \(.*\)$/,'').replace(/^(Exame|Procedimento|Vacina) – /,''))});
+ const tl=Object.keys(g).map(Number).sort((a,b)=>a-b).map(c=>`<div><b>${c===0?'Na hora':c+' dias'}</b>${E(g[c].slice(0,5).join(', '))}${g[c].length>5?' e mais '+(g[c].length-5):''}</div>`).join('');
+ const tab=lin.map(v=>{const r=v[t];return `<tr><td>${E(nome(v))}${r[2]<1?' <span style="color:#FBBF24">(cobertura '+Math.round(r[2]*100)+'%)</span>':''}</td><td>${r[0]===0?'ilimitado':(v.valor?'até R$ 500':r[0])}</td><td>${r[1]===0?'na hora':r[1]+' dias'}</td><td>${Math.round(r[2]*100)}%</td></tr>`}).join('');
+ $('cb-nm').textContent='Plano '+pl+' · o que cobre';
+ $('cb-c').innerHTML=`<h4>Carências: quando cada serviço passa a valer</h4><div class="cb-tl">${tl}</div>
+ <h4>Coberturas por ano de contrato</h4><table><tr><th>Serviço</th><th>Quantidade/ano</th><th>Carência</th><th>Cobertura</th></tr>${tab}</table>
+ <p class="cb-n">As quantidades renovam a cada 12 meses e não acumulam. Está no plano, dentro da quantidade e fora da carência? Já está autorizado.${t==='G'?' Gold é para pets até 15 kg.':''}</p>
+ ${t!=='G'?`<h4>Cirurgias eletivas cobertas (1 por ano, à escolha)</h4><p style="font-size:13.5px;color:#D7EAF0;line-height:1.55">${E(CIR_PLANO)}.</p><p class="cb-n">A anestesia do plano vale para essas cirurgias e para a limpeza de tártaro.</p>`:''}
+ ${t==='B'?'<p class="cb-n">Reembolso Black: até R$ 500 por ano, em qualquer clínica, com relatório do veterinário e nota fiscal.</p>':''}
+ <p class="cb-n">Não cobre: ${E(NAO_COBRE)}</p>
+ <div class="cb-a"><a class="bt sec" href="#" id="cb-ctr">📄 Ver o contrato do ${pl}</a><a class="bt" href="#simular" id="cb-sim">Simular o ${pl}</a></div>`;
+ $('cb-ctr').addEventListener('click',e=>{fechaDlg('dlg-cob');abreContrato(e,pl)});
+ $('cb-sim').addEventListener('click',()=>fechaDlg('dlg-cob'));
+ abreDlg('dlg-cob')}
+document.querySelectorAll('.pl2[data-plano]').forEach(c=>c.addEventListener('click',e=>{if(e.target.closest('a'))return;abreCob(c.dataset.plano)}));
+$('cb-x').addEventListener('click',()=>fechaDlg('dlg-cob'));
 document.querySelectorAll('#bt-contrato,.lk-contrato').forEach(a=>a.addEventListener('click',abreContrato));
 $('dlg-x').addEventListener('click',()=>{try{$('dlg-ctr').close()}catch(_){$('dlg-ctr').removeAttribute('open')}});
 async function post(o){try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)});return await r.json()}catch(_){return {erro:'Sem conexão. Tente de novo ou fale com a gente no WhatsApp (27) 99224-2932.'}}}

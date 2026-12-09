@@ -150,8 +150,16 @@ footer{color:var(--m);font-size:12px;text-align:center;padding:50px 0 110px;line
 h1,h2,h3{font-weight:800}
 .codin{display:block;margin:18px auto;width:11ch;text-align:center;font:800 28px Inter;letter-spacing:.3em;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:14px;color:var(--t);padding:12px}
 .erro{background:rgba(248,113,113,.14);border:1px solid rgba(248,113,113,.5);color:#FECACA;border-radius:12px;padding:10px 14px;font-size:14px;margin:10px 0}
+.vcob{background:none;border:0;color:var(--c);font:600 13.5px Inter;text-align:left;padding:0 0 12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.pl2[data-plano]{cursor:pointer}.ctr-click .card{cursor:pointer;transition:border-color .2s}.ctr-click .card:hover{border-color:var(--c)}.ctr-click .card h3:after{content:" ›";color:var(--c)}
+#dlg-cob{width:min(760px,96vw);max-height:90vh;padding:0;border:0;border-radius:20px;background:#0F3446;color:var(--t)}#dlg-cob::backdrop{background:rgba(0,0,0,.6)}
+.cb-t{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.12);background:#0F3446}.cb-t b{font:800 20px Inter}
+.cb-c{padding:16px 20px 20px}.cb-c h4{margin:18px 0 8px;font:700 15px Inter;color:var(--c)}.cb-c table{width:100%;border-collapse:collapse;font-size:13.5px}.cb-c th{text-align:left;color:var(--m);font-weight:600;padding:6px;border-bottom:1px solid rgba(255,255,255,.15)}.cb-c td{padding:7px 6px;border-bottom:1px solid rgba(255,255,255,.07)}.cb-c td:nth-child(n+2),.cb-c th:nth-child(n+2){text-align:center;white-space:nowrap}
+.cb-tl{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.cb-tl div{min-width:120px;background:rgba(127,211,230,.08);border:1px solid rgba(127,211,230,.25);border-radius:12px;padding:8px 10px;font-size:12px;color:#D7EAF0}.cb-tl b{display:block;font:800 16px Inter;color:var(--c);margin-bottom:2px}
+@media(max-width:600px){.cb-c{padding:12px}.cb-c table{font-size:12.5px}.cb-c td,.cb-c th{padding:6px 3px}.cb-c td:nth-child(4),.cb-c th:nth-child(4){display:none}.cb-t b{font-size:17px}}
+.cb-n{font-size:12.5px;color:var(--m);margin-top:10px}.cb-a{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.cb-a .bt{flex:1;padding:13px 16px;font-size:15px}
+.ctr-pl{display:flex;gap:6px}.ctr-pl button{background:#fff;border:1px solid #c9d3e3;border-radius:99px;padding:6px 12px;font:600 13px Inter;cursor:pointer;color:#0A2533}.ctr-pl button.on{background:#0B5C73;color:#fff;border-color:#0B5C73}
 #dlg-ctr{width:min(900px,96vw);height:88vh;padding:0;border:0;border-radius:18px;background:#E9EEF7}#dlg-ctr::backdrop{background:rgba(0,0,0,.6)}
-.dlg-t{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#0A2533;color:#fff}.dlg-t .bt{padding:8px 14px;font-size:14px}
+.dlg-t{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:10px 14px;background:#0A2533;color:#fff}.dlg-t .bt{padding:8px 14px;font-size:14px}
 #ctr-frame{width:100%;height:calc(88vh - 58px);border:0;background:#E9EEF7}
 .classica{display:block;text-align:center;color:var(--m);font-size:12px;padding:0 0 100px}
 .fim-ok b{display:block;font-size:20px;margin-bottom:8px}.fim-ok p{color:var(--m)}
@@ -290,19 +298,19 @@ h1,h2,h3{font-weight:800}
 
 <section class="rv" id="planos-sec"><div class="sec-t"><h2>Três planos. <span style="color:var(--c)">Um para cada momento.</span></h2><p>Valores para pets até 6 anos e até 15 kg. Simule para ver o preço do seu.</p></div>
  <div class="pls">
-  <div class="card pl2"><div class="nm">Gold</div><div class="sb">Saúde do dia a dia</div><div class="pz">a partir de <b>R$ 69,90</b>/mês</div>
-   <ul><li>Consultas ilimitadas em horário comercial</li><li>Vacinas do ano</li><li>Medicação ambulatorial e corte de unha</li></ul><a class="bt sec" href="#simular">Simular o Gold</a></div>
-  <div class="card pl2 dest"><span class="tg">MAIS ESCOLHIDO</span><div class="nm">Platinum</div><div class="sb">Proteção completa</div><div class="pz">a partir de <b>R$ 89,90</b>/mês</div>
-   <ul><li>Tudo do Gold</li><li>Exames de sangue, urina e fezes</li><li>Internação com medicação</li><li>Limpeza de tártaro e cirurgia eletiva com anestesia</li></ul><a class="bt" href="#simular">Simular o Platinum</a></div>
-  <div class="card pl2 blk"><span class="tg tg-b">TRANQUILIDADE TOTAL</span><div class="nm">Black</div><div class="sb">O mais completo</div><div class="pz">a partir de <b>R$ 289,90</b>/mês</div>
-   <ul><li>Tudo do Platinum</li><li><b>2 diárias de semi-intensivo</b> por ano</li><li><b>Reembolso de até R$ 500</b> por ano, em qualquer clínica</li><li>Urgência fora do horário sem carência</li></ul><a class="bt sec" href="#simular">Simular o Black</a></div>
+  <div class="card pl2" data-plano="Gold"><div class="nm">Gold</div><div class="sb">Saúde do dia a dia</div><div class="pz">a partir de <b>R$ 69,90</b>/mês</div>
+   <ul><li>Consultas ilimitadas em horário comercial</li><li>Vacinas do ano</li><li>Medicação ambulatorial e corte de unha</li></ul><button class="vcob" type="button">Ver tudo que cobre, quantidades e carências ›</button><a class="bt sec" href="#simular">Simular o Gold</a></div>
+  <div class="card pl2 dest" data-plano="Platinum"><span class="tg">MAIS ESCOLHIDO</span><div class="nm">Platinum</div><div class="sb">Proteção completa</div><div class="pz">a partir de <b>R$ 89,90</b>/mês</div>
+   <ul><li>Tudo do Gold</li><li>Exames de sangue, urina e fezes</li><li>Internação com medicação</li><li>Limpeza de tártaro e cirurgia eletiva com anestesia</li></ul><button class="vcob" type="button">Ver tudo que cobre, quantidades e carências ›</button><a class="bt" href="#simular">Simular o Platinum</a></div>
+  <div class="card pl2 blk" data-plano="Black"><span class="tg tg-b">TRANQUILIDADE TOTAL</span><div class="nm">Black</div><div class="sb">O mais completo</div><div class="pz">a partir de <b>R$ 289,90</b>/mês</div>
+   <ul><li>Tudo do Platinum</li><li><b>2 diárias de semi-intensivo</b> por ano</li><li><b>Reembolso de até R$ 500</b> por ano, em qualquer clínica</li><li>Urgência fora do horário sem carência</li></ul><button class="vcob" type="button">Ver tudo que cobre, quantidades e carências ›</button><a class="bt sec" href="#simular">Simular o Black</a></div>
  </div></section>
 <section class="rv"><div class="sec-t"><h2>Plano bom não te faz esperar</h2><p>Em muitos planos, a autorização chega depois da necessidade.</p></div>
  <div class="cmp"><div class="card ruim"><h3>✕ Como costuma ser</h3><p>A clínica pede autorização, você espera a resposta, o exame fica para dias depois, o reembolso vem com papelada e, no balcão, aparece a surpresa: “isso não cobre”.</p></div>
  <div class="card bom"><h3>✓ No Pet Excellence</h3><p>Está no plano, dentro da quantidade e fora da carência? <b style="color:var(--t)">Já está autorizado.</b> Você confirma com o código do app e pronto. O que não for coberto tem orçamento por escrito antes, sempre.</p></div></div></section>
 
-<section class="rv"><div class="sec-t"><h2>O contrato, <span style="color:var(--c)">sem letra miúda.</span></h2><p>O essencial em quatro pontos. O contrato completo você lê aqui, antes de assinar, e recebe por e-mail.</p></div>
- <div class="ctr">
+<section class="rv"><div class="sec-t"><h2>O contrato, <span style="color:var(--c)">sem letra miúda.</span></h2><p>O essencial em quatro pontos. Toque em qualquer um para ver o contrato completo, antes de assinar. Você também recebe por e-mail.</p></div>
+ <div class="ctr ctr-click">
   <div class="card"><h3>Carência</h3><p>Consultas em horário comercial, vacinas e corte de unha valem desde a ativação. Os demais serviços seguem a tabela de carências do contrato.</p></div>
   <div class="card"><h3>Como usar</h3><p>Agende pelo WhatsApp. A consulta de urgência é atendida 24 h. O que estiver fora do plano tem orçamento por escrito antes.</p></div>
   <div class="card"><h3>Pagamento</h3><p>No primeiro pagamento, adesão (1 mensalidade) + 1ª mensalidade. Depois, a mensalidade cai todo mês no cartão, sem ocupar o limite inteiro.</p></div>
@@ -341,8 +349,9 @@ h1,h2,h3{font-weight:800}
 
 <div class="barra" id="barra"><div class="w"><div><div class="prova" id="br-plano">Plano</div><b id="br-valor" style="font:700 20px Inter">R$ 0,00/mês</b></div><button class="bt" id="br-bt">Contratar</button></div></div>
 
-<dialog id="dlg-ctr"><div class="dlg-t"><b>Modelo do contrato</b><button id="dlg-x" class="bt sec" type="button">Fechar</button></div><iframe id="ctr-frame" title="Contrato"></iframe></dialog>
+<dialog id="dlg-cob"><div class="cb-t"><b id="cb-nm"></b><button id="cb-x" class="bt sec" type="button">Fechar</button></div><div class="cb-c" id="cb-c"></div></dialog>
+<dialog id="dlg-ctr"><div class="dlg-t"><b>Modelo do contrato</b><span class="ctr-pl"><button type="button" data-p="Gold">Gold</button><button type="button" data-p="Platinum">Platinum</button><button type="button" data-p="Black">Black</button></span><button id="ctr-pdf" class="bt sec" type="button">⬇ PDF</button><button id="dlg-x" class="bt sec" type="button">Fechar</button></div><iframe id="ctr-frame" title="Contrato"></iframe></dialog>
 <a class="classica" href="classica.html">versão anterior da página</a>
 <script src="assets/js/contrato360.js?v=1"></script>
-<script src="assets/js/venda360.js?v=1"></script>
+<script src="assets/js/venda360.js?v=5"></script>
 </body></html>
