@@ -36,7 +36,11 @@ function passo(n){S.passo=n;document.querySelectorAll('.pa').forEach(p=>p.classL
 
 
 
-document.getElementById('f-cep').addEventListener('input',async e=>{const c=e.target.value.replace(/\D/g,'');if(c.length!==8)return;document.getElementById('c-end').classList.remove('oculto');try{const r=await fetch('https://viacep.com.br/ws/'+c+'/json/');const j=await r.json();if(!j.erro)document.getElementById('c-end').classList.remove('oculto');document.getElementById('f-end').value=[j.logradouro,j.bairro,j.localidade+'/'+j.uf].filter(Boolean).join(', ')}catch(_){}});
+let cepUlt='';async function buscaCep(){const c=document.getElementById('f-cep').value.replace(/\D/g,''),tx=document.getElementById('cep-txt');if(c.length!==8||c===cepUlt)return;cepUlt=c;tx.className='dica';tx.textContent='Buscando o endereço…';
+ let e=null;try{const r=await fetch('https://viacep.com.br/ws/'+c+'/json/');const j=await r.json();if(!j.erro&&j.localidade)e=[j.logradouro,j.bairro,j.localidade+'/'+j.uf]}catch(_){}
+ if(!e){try{const r=await fetch('https://brasilapi.com.br/api/cep/v1/'+c);const j=await r.json();if(j.city)e=[j.street,j.neighborhood,j.city+'/'+j.state]}catch(_){}}
+ const f=document.getElementById('f-end');if(e){f.value=e.filter(Boolean).join(', ');tx.className='dica ok';tx.textContent='✓ Endereço encontrado. Confira e informe o número.';setTimeout(()=>{try{document.getElementById('f-num').focus()}catch(_){}},50)}else{tx.className='dica al';tx.textContent='Não achamos esse CEP. Escreva o endereço abaixo.';f.focus()}}
+['input','change','blur'].forEach(ev=>document.getElementById('f-cep').addEventListener(ev,buscaCep));
 
 document.getElementById('bt-sim').addEventListener('click',()=>{const b=document.getElementById('simular');setTimeout(()=>{b.classList.remove('pisca');void b.offsetWidth;b.classList.add('pisca')},500)});
 new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.querySelectorAll('[data-n]').forEach(n=>{const f=+n.dataset.n,suf=n.dataset.s||'';let v=0;const st=Math.max(1,Math.ceil(f/40));const t=setInterval(()=>{v=Math.min(f,v+st);n.textContent=v.toLocaleString('pt-BR')+(v>=f?suf:'');if(v>=f)clearInterval(t)},30)});o.unobserve(e.target)}),{threshold:.3}).observe(document.querySelector('.nums4'));
@@ -58,13 +62,13 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 
 // ---- venda de verdade (mesmo sistema da página anterior) ----
 const API='https://gestao.univetvitoria.com.br/api/venda-plano',FX=['até 6 anos','de 7 a 11 anos','12 anos ou mais'];
-const $=id=>document.getElementById(id);let venda=null;
+const $=id=>document.getElementById(id);let venda=null;const CLI={};
 const dig=x=>String(x||'').replace(/\D/g,'');
 function vend(){try{const q=new URLSearchParams(location.search).get('v');if(q){const c=q.trim().toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,20);if(c)localStorage.setItem('pe360_vend',c);return c}return localStorage.getItem('pe360_vend')||''}catch(_){return ''}}
 function teste(){try{return (new URLSearchParams(location.search).get('teste')||'').replace(/[^a-f0-9]/gi,'').slice(0,40)}catch(_){return ''}}
 vend();if(teste()){const b=document.createElement('div');b.textContent='Modo teste do CEO – valor simbólico de R$ 5,00 por mensalidade';b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:9999;background:#FBBF24;color:#111;font:600 13px Inter,sans-serif;text-align:center;padding:6px';document.body.appendChild(b)}
-function dados(aceite){const v=preco(S.plano);return {plano:S.plano,valor:v?v.toFixed(2):'',especie:S.esp==='Gato'?'Gato':'Cão',faixa:FX[S.faixa],porte:S.porte==='g'?'acima de 15 kg':'até 15 kg',tutor:$('f-nome').value.trim(),tel:$('f-tel').value.trim(),cpf:$('f-cpf').value.trim(),email:$('f-email').value.trim(),cep:$('f-cep').value.trim(),end:$('f-end').value.trim(),num:$('f-num').value.trim(),pet:$('f-pet').value.trim(),sexo:$('f-sexo').value,raca:'',nasc:'',kg:'',anos:'',sim:new Date().toLocaleDateString('sv-SE'),aceite:aceite||'',pag:S.pag==='pix'?'Pix hoje':'Cartão de crédito',vend:vend(),teste:teste(),saude:'',como:'página 360',ind:''}}
-function dadosContrato(c,aceite){return {numero:'(definido na ativação)',plano:c.plano,tutor:c.tutor,cpf:c.cpf,end:[c.end,c.num].filter(Boolean).join(', '),cep:c.cep,tel:c.tel,email:c.email,pet:c.pet,especie:c.especie,raca:c.raca,sexo:c.sexo,idade:null,peso:'',saude:'',valor:preco(c.plano),bonus:false,sim:c.sim,aceite:aceite?{quando:aceite,canal:'página de vendas · código por e-mail'}:null}}
+function dados(aceite){const v=preco(S.plano);return {plano:S.plano,valor:v?v.toFixed(2):'',especie:S.esp==='Gato'?'Gato':'Cão',faixa:FX[S.faixa],porte:S.porte==='g'?'acima de 15 kg':'até 15 kg',tutor:$('f-nome').value.trim(),tel:$('f-tel').value.trim(),cpf:$('f-cpf').value.trim(),email:$('f-email').value.trim(),cep:$('f-cep').value.trim(),end:$('f-end').value.trim(),num:$('f-num').value.trim(),pet:$('f-pet').value.trim(),sexo:$('f-sexo').value,raca:CLI.raca||'',nasc:$('f-nasc').value,kg:CLI.kg||'',cli:CLI.c||'',anos:'',sim:new Date().toLocaleDateString('sv-SE'),aceite:aceite||'',pag:S.pag==='pix'?'Pix hoje':'Cartão de crédito',vend:vend(),teste:teste(),saude:'',como:'página 360',ind:''}}
+function dadosContrato(c,aceite){return {numero:'(definido na ativação)',plano:c.plano,tutor:c.tutor,cpf:c.cpf,end:[c.end,c.num].filter(Boolean).join(', '),cep:c.cep,tel:c.tel,email:c.email,pet:c.pet,especie:c.especie,raca:c.raca,sexo:c.sexo,nasc:c.nasc,idade:null,peso:'',saude:'',valor:preco(c.plano),bonus:false,sim:c.sim,aceite:aceite?{quando:aceite,canal:'página de vendas · código por e-mail'}:null}}
 let ctrPlano=null;
 function mostraContrato(){const pl=ctrPlano||S.plano||'Platinum';const sv=S.plano,sp=S.porte;S.plano=pl;if(S.faixa===null){S.faixa=0;S.porte='p';S.esp='Cão'}if(S.porte==='g'&&pl==='Gold')S.porte='p';const c=dados('');S.plano=sv;S.porte=sp;c.plano=pl;if(S.faixa===null){c.faixa=FX[0];c.porte='até 15 kg';c.especie='Cão'}
  const d=dadosContrato(c,null);if(!d.valor){const t={Gold:69.9,Platinum:89.9,Black:289.9}[pl];d.valor=t}
@@ -100,12 +104,12 @@ $('dlg-x').addEventListener('click',()=>{try{$('dlg-ctr').close()}catch(_){$('dl
 async function post(o){try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)});return await r.json()}catch(_){return {erro:'Sem conexão. Tente de novo ou fale com a gente no WhatsApp (27) 99224-2932.'}}}
 function erro(id,t){const e=$(id);if(!t){e.classList.add('oculto');return}e.textContent=t;e.classList.remove('oculto')}
 ['f-cpf','f-tel','f-cep'].forEach(id=>$(id).addEventListener('input',e=>{let v=dig(e.target.value);if(id==='f-cpf')v=v.slice(0,11).replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');if(id==='f-tel')v=v.slice(0,11).replace(/^(\d{2})(\d)/,'($1) $2').replace(/(\d{5})(\d{1,4})$/,'$1-$2');if(id==='f-cep')v=v.slice(0,8).replace(/(\d{5})(\d)/,'$1-$2');e.target.value=v}));
-$('bt-assinar').addEventListener('click',async()=>{const c=dados(aceiteAgora()),f=[];
- if(c.tutor.split(/\s+/).length<2)f.push('nome completo');if(dig(c.cpf).length!==11)f.push('CPF');if(dig(c.tel).length<10)f.push('WhatsApp com DDD');if(!/^\S+@\S+\.\S+$/.test(c.email))f.push('e-mail');if(!c.pet)f.push('nome do pet');if(!c.end)f.push('endereço (digite o CEP)');if(!$('f-aceite').checked)f.push('“Li e concordo”');
+$('form-dados').addEventListener('submit',async ev=>{ev.preventDefault();const c=dados(aceiteAgora()),f=[];
+ if(c.tutor.split(/\s+/).length<2)f.push('nome completo');if(dig(c.cpf).length!==11&&!(CLI.c&&c.cpf===CLI.cpf))f.push('CPF');if(!c.nasc)f.push('data de nascimento do pet');if(dig(c.tel).length<10)f.push('WhatsApp com DDD');if(!/^\S+@\S+\.\S+$/.test(c.email))f.push('e-mail');if(!c.pet)f.push('nome do pet');if(!c.end)f.push('endereço (digite o CEP)');if(!$('f-aceite').checked)f.push('“Li e concordo”');
  if(!S.plano||!preco(S.plano))f.push('simulação do plano');
  if(f.length){erro('erro1','Falta: '+f.join(', ')+'.');return}erro('erro1','');
  const b=$('bt-assinar');b.disabled=true;b.textContent='Enviando…';const r=await post({acao:'iniciar',dados:Object.assign(c,{aceite:aceiteAgora()})});b.disabled=false;b.textContent='Receber código e assinar';
- if(r.erro){erro('erro1',r.erro);return}venda={id:r.id,token:r.token,dados:c};$('cod-txt').textContent='Enviamos 6 números para '+(r.email||c.email)+'. Olhe também o spam ou promoções.';passo(4);setTimeout(()=>{try{$('f-cod').focus()}catch(_){}},300)});
+ if(r.erro){if(r.faixa!=null)ajustaFaixa(r.faixa);erro('erro1',r.erro);return}venda={id:r.id,token:r.token,dados:c};$('cod-txt').textContent='Enviamos 6 números para '+(r.email||c.email)+'. Olhe também o spam ou promoções.';passo(4);setTimeout(()=>{try{$('f-cod').focus()}catch(_){}},300)});
 $('f-cod').addEventListener('input',e=>{e.target.value=dig(e.target.value).slice(0,6)});
 $('bt-reenv').addEventListener('click',async e=>{e.preventDefault();if(!venda)return;const r=await post({acao:'reenviar',id:venda.id,token:venda.token});erro('erro2',r.erro||'Enviamos um novo código.')});
 $('bt-fim').addEventListener('click',async()=>{const cod=$('f-cod').value;if(cod.length!==6){erro('erro2','Digite os 6 números do código.');return}
@@ -117,3 +121,30 @@ $('bt-fim').addEventListener('click',async()=>{const cod=$('f-cod').value;if(cod
  if(r.links&&r.links.adesao){const a=document.createElement('a');a.href=r.links.adesao;h+='<p>Agora é só um pagamento, na página segura do Asaas:</p><a class="bt" style="width:100%" target="_blank" rel="noopener" href="'+a.href+'">Pagar agora: adesão + 1ª mensalidade'+(tot?' ('+brl(tot)+')':'')+'</a><p style="font-size:13px;margin-top:10px">'+(r.forma==='cartao'?'No cartão, as próximas mensalidades são cobradas sozinhas todo mês. ':'')+'O plano é ativado assim que o pagamento for confirmado. O link também está no seu e-mail.</p>'}
  else h+='<p>'+(r.aviso||'O link seguro de pagamento vai chegar em instantes.')+'</p>';
  $('fim').innerHTML=h+'</div>';passo(5);$('fim').scrollIntoView({behavior:'smooth',block:'center'})});
+
+// nascimento → faixa de idade certa (o 360 muda a categoria no momento certo com essa data)
+function marca(q,v){document.querySelectorAll('[data-q='+q+'] .op').forEach(o=>o.classList.toggle('on',o.dataset.v===String(v)))}
+function ajustaFaixa(fx){if(S.faixa===fx)return false;S.faixa=fx;marca('faixa',fx);mostra('q-porte');if(S.esp&&S.porte){planos();mostra('resultado')}return true}
+function faixaNasc(d){const a=(Date.now()-Date.parse(d))/(365.25*864e5);return a<7?0:a<12?1:2}
+$('f-nasc').max=new Date().toLocaleDateString('sv-SE');
+$('f-nasc').addEventListener('change',()=>{const d=$('f-nasc').value,t=$('nasc-txt');if(!d){t.textContent='';return}const a=(Date.now()-Date.parse(d))/(365.25*864e5);if(a<0||a>30){t.className='dica al';t.textContent='Confira a data.';return}
+ const fx=faixaNasc(d),ant=S.faixa,mud=ajustaFaixa(fx);const anos=Math.floor(a),m=Math.floor((a-anos)*12);
+ t.className='dica '+(mud&&ant!==null?'al':'ok');t.textContent=(anos?anos+(anos>1?' anos':' ano'):'')+(anos&&m?' e ':'')+(m||!anos?m+(m===1?' mês':' meses'):'')+' · faixa '+['jovem (até 6 anos)','adulto (7 a 11 anos)','sênior (12 anos ou mais)'][fx]+(mud&&ant!==null?' – ajustamos o valor do plano.':'')});
+$('lk-asaas').addEventListener('click',e=>{e.preventDefault();$('asaas-txt').classList.toggle('oculto')});
+// link pessoal enviado pelo 360 (?c=): cadastro já preenchido
+(async function(){const c=new URLSearchParams(location.search).get('c');if(!c)return;const r=await post({acao:'cliente',c});if(!r.ok){return}
+ CLI.c=c;CLI.cpf=r.cpf;const put=(id,v)=>{if(v&&!$(id).value){$(id).value=v;$(id).dispatchEvent(new Event('input',{bubbles:true}))}};
+ put('f-nome',r.nome);put('f-email',r.email);put('f-tel',r.tel);if(r.cpf){$('f-cpf').value=r.cpf;$('f-cpf').addEventListener('focus',function(){if(this.value===CLI.cpf){this.value='';CLI.cpf='#'}},{once:true})}
+ if(r.cep){$('f-cep').value=r.cep.replace(/(\d{5})(\d)/,'$1-$2');cepUlt=r.cep}if(r.end){$('f-end').value=r.end;$('cep-txt').className='dica ok';$('cep-txt').textContent='✓ Endereço do seu cadastro. Confira e informe o número.'}else buscaCep();
+ const pets=r.pets||[];const escolhe=pt=>{CLI.raca=pt.r;CLI.kg=pt.kg;$('f-pet').value=pt.n||'';if(/^m/i.test(pt.s||''))$('f-sexo').value='Macho';else if(/^f/i.test(pt.s||''))$('f-sexo').value='Fêmea';
+  const esp=/gat|fel/i.test(pt.e||'')?'Gato':'Cão';S.esp=esp;marca('esp',esp);mostra('q-idade');
+  if(pt.kg){const g=+pt.kg>15?'g':'p';S.porte=g;marca('porte',g)}
+  if(pt.nasc){$('f-nasc').value=pt.nasc;$('f-nasc').dispatchEvent(new Event('change'))}
+  if(S.esp&&S.faixa!==null&&S.porte){planos();mostra('resultado');mostra('compra')}
+  document.querySelectorAll('#pets-ops .op').forEach(o=>o.classList.toggle('on',o.textContent===pt.n))};
+ if(pets.length>1){$('pets-ops').innerHTML='';pets.forEach(pt=>{const b=document.createElement('button');b.type='button';b.className='op';b.textContent=pt.n;b.addEventListener('click',()=>escolhe(pt));$('pets-ops').appendChild(b)});$('c-pets').classList.remove('oculto')}
+ const sel=pets.find(x=>x.sel)||pets[0];if(sel)escolhe(sel);
+ const n1=(r.nome||'').split(' ')[0];$('pre-ok').innerHTML='Olá'+(n1?', <b>'+cvEsc(n1)+'</b>':'')+'! Seus dados do cadastro da Univet já estão aqui. É só conferir, escolher o plano e assinar.';$('pre-ok').classList.remove('oculto');
+ if(!(S.esp&&S.faixa!==null&&S.porte)){mostra('compra')}
+ setTimeout(()=>{const alvo=S.esp&&S.faixa!==null&&S.porte?'resultado':'simular';document.getElementById(alvo).scrollIntoView({behavior:'smooth',block:'start'})},400)})();
+document.querySelectorAll('#clinica .galeria>div').forEach(g=>{g.style.cursor='pointer';g.title='Conheça a Univet Vitória';g.addEventListener('click',()=>window.open('https://www.univetvitoria.com.br/','_blank','noopener'))});

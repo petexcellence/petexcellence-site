@@ -151,6 +151,7 @@ h1,h2,h3{font-weight:800}
 .codin{display:block;margin:18px auto;width:11ch;text-align:center;font:800 28px Inter;letter-spacing:.3em;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:14px;color:var(--t);padding:12px}
 .erro{background:rgba(248,113,113,.14);border:1px solid rgba(248,113,113,.5);color:#FECACA;border-radius:12px;padding:10px 14px;font-size:14px;margin:10px 0}
 .vcob{background:none;border:0;color:var(--c);font:600 13.5px Inter;text-align:left;padding:0 0 12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.pl2[data-plano]{cursor:pointer}.ctr-click .card{cursor:pointer;transition:border-color .2s}.ctr-click .card:hover{border-color:var(--c)}.ctr-click .card h3:after{content:" ›";color:var(--c)}
+.pre{background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.4);border-radius:12px;padding:10px 12px;font-size:14px;margin:0 0 12px}.dica{font-size:12.5px;color:var(--m);margin:4px 0 0}.dica.ok{color:var(--ok)}.dica.al{color:#FBBF24}.asaas{background:rgba(127,211,230,.07);border:1px solid rgba(127,211,230,.3);border-radius:12px;padding:10px 12px;font-size:13px;margin-top:8px}.asaas p{margin:6px 0 0;color:#D7EAF0}#pets-ops{display:flex;flex-wrap:wrap;gap:8px}#pets-ops .op{flex:0 0 auto;padding:10px 14px}
 #dlg-cob{width:min(760px,96vw);max-height:90vh;padding:0;border:0;border-radius:20px;background:#0F3446;color:var(--t)}#dlg-cob::backdrop{background:rgba(0,0,0,.6)}
 .cb-t{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.12);background:#0F3446}.cb-t b{font:800 20px Inter}
 .cb-c{padding:16px 20px 20px}.cb-c h4{margin:18px 0 8px;font:700 15px Inter;color:var(--c)}.cb-c table{width:100%;border-collapse:collapse;font-size:13.5px}.cb-c th{text-align:left;color:var(--m);font-weight:600;padding:6px;border-bottom:1px solid rgba(255,255,255,.15)}.cb-c td{padding:7px 6px;border-bottom:1px solid rgba(255,255,255,.07)}.cb-c td:nth-child(n+2),.cb-c th:nth-child(n+2){text-align:center;white-space:nowrap}
@@ -165,7 +166,7 @@ h1,h2,h3{font-weight:800}
 .fim-ok b{display:block;font-size:20px;margin-bottom:8px}.fim-ok p{color:var(--m)}
 </style></head><body>
 <div class="w">
-<div class="topo"><div class="fundo on" style="background-image:url(assets/img/nova/h-moca.jpg)"></div><div class="fundo" style="background-image:url(assets/img/nova/h-praia.jpg);background-position:60% 30%"></div><div class="fundo" style="background-image:url(assets/img/nova/h-familia.jpg)"></div><div class="fundo" style="background-image:url(assets/img/nova/noite.jpg);background-position:30% center"></div>
+<div class="topo"><div class="fundo on" style="background-image:url(assets/img/nova/h-moca.jpg)"></div><div class="fundo" style="background-image:url(assets/img/nova/h-praia.jpg);background-position:60% 30%"></div><div class="fundo" style="background-image:url(assets/img/nova/h-familia.jpg)"></div><div class="fundo" style="background-image:url(assets/img/nova/noite.jpg);background-position:30% center"></div><div class="fundo" style="background-image:url(assets/img/nova/h-consulta.jpg);background-position:70% 35%"></div>
 <header><div class="logo"><span class="tile">360</span><span><span class="lt">Pet <span class="ex">Excellence</span> <span class="pill">360</span></span><small>PLANO DE SAÚDE PET</small></span></div><a class="wa" href="https://wa.me/5527992242932"><span class="so-pc">Dúvidas no </span>WhatsApp</a></header>
 
 <section class="hero">
@@ -200,20 +201,23 @@ h1,h2,h3{font-weight:800}
  <div class="compra card">
   <div class="passos"><div class="ps on"></div><div class="ps"></div></div>
   <div class="resumo"><span id="rs-plano">Plano</span><b id="rs-valor">R$ 0,00/mês</b></div>
-  <div class="pa" data-p="1">
-   <div class="campo"><label>Seu nome completo</label><input id="f-nome" autocomplete="name" placeholder="Como no documento"></div>
-   <div class="g2"><div class="campo"><label>CPF</label><input id="f-cpf" inputmode="numeric" placeholder="000.000.000-00"></div><div class="campo"><label>WhatsApp</label><input id="f-tel" inputmode="tel" autocomplete="tel" placeholder="(27) 99999-9999"></div></div>
-   <div class="campo"><label>E-mail (o código de assinatura chega aqui)</label><input id="f-email" type="email" autocomplete="email" placeholder="seu@email.com"></div>
-   <div class="g2"><div class="campo"><label>Nome do pet</label><input id="f-pet" placeholder="Ex.: Mel"></div><div class="campo"><label>Sexo do pet</label><select id="f-sexo"><option>Fêmea</option><option>Macho</option></select></div></div>
-   <div class="g2"><div class="campo"><label>CEP</label><input id="f-cep" inputmode="numeric" placeholder="29000-000"></div><div class="campo"><label>Número</label><input id="f-num" placeholder="123"></div></div>
-   <div class="campo oculto" id="c-end"><label>Endereço (veio pelo CEP)</label><input id="f-end" autocomplete="street-address"></div>
+  <form class="pa" data-p="1" id="form-dados" autocomplete="on" novalidate>
+   <p class="pre oculto" id="pre-ok"></p>
+   <div class="campo"><label>Seu nome completo</label><input id="f-nome" name="name" autocomplete="name" placeholder="Como no documento"></div>
+   <div class="g2"><div class="campo"><label>CPF</label><input id="f-cpf" name="cpf" inputmode="numeric" autocomplete="on" placeholder="000.000.000-00"></div><div class="campo"><label>WhatsApp</label><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(27) 99999-9999"></div></div>
+   <div class="campo"><label>E-mail (o código de assinatura chega aqui)</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="seu@email.com"></div>
+   <div class="campo oculto" id="c-pets"><label>Qual pet vai entrar no plano?</label><div class="ops" id="pets-ops"></div></div>
+   <div class="g2"><div class="campo"><label>Nome do pet</label><input id="f-pet" autocomplete="off" placeholder="Ex.: Mel"></div><div class="campo"><label>Sexo do pet</label><select id="f-sexo"><option>Fêmea</option><option>Macho</option></select></div></div>
+   <div class="campo"><label>Data de nascimento do pet <small style="color:var(--m)">(se não souber, uma data aproximada)</small></label><input id="f-nasc" type="date" autocomplete="off"><p class="dica" id="nasc-txt"></p></div>
+   <div class="g2"><div class="campo"><label>CEP</label><input id="f-cep" name="postal-code" inputmode="numeric" autocomplete="postal-code" placeholder="29000-000"></div><div class="campo"><label>Número</label><input id="f-num" name="address-line2" autocomplete="address-line2" placeholder="123, apto"></div></div><p class="dica" id="cep-txt">Digite o CEP: o endereço aparece sozinho.</p>
+   <div class="campo" id="c-end"><label>Endereço</label><input id="f-end" name="address-line1" autocomplete="address-line1" placeholder="Preenche sozinho pelo CEP (pode corrigir)"></div>
    <label style="display:block;font-size:13px;color:var(--m);margin:6px 0 8px">Como prefere pagar?</label>
-   <div class="ops c2" data-q="pag"><button class="op on" data-v="cartao">💳 Cartão<small>mensal automático</small></button><button class="op" data-v="pix">⚡ Pix<small>confirmação na hora</small></button></div>
-   <p class="prova" style="margin:10px 0 0" id="pag-txt">Hoje: adesão + 1ª mensalidade. Depois, a mensalidade cai sozinha no cartão. Pagamento pela página segura do Asaas.</p>
+   <div class="ops c2" data-q="pag"><button type="button" class="op on" data-v="cartao">💳 Cartão<small>mensal automático</small></button><button type="button" class="op" data-v="pix">⚡ Pix<small>confirmação na hora</small></button></div>
+   <p class="prova" style="margin:10px 0 0" id="pag-txt">Hoje: adesão + 1ª mensalidade. Depois, a mensalidade cai sozinha no cartão. Pagamento pela página segura do Asaas. <a href="#" id="lk-asaas" style="color:var(--c)">O que é o Asaas?</a></p><div class="asaas oculto" id="asaas-txt"><b>🔒 Pagamento seguro pelo Asaas</b><p>O Asaas é a instituição de pagamento autorizada pelo Banco Central (asaas.com) que faz as cobranças da Pet Excellence. O link de pagamento abre na página do próprio Asaas: os dados do seu cartão ficam só com ele e nunca passam pela clínica. Lá você paga com cartão ou Pix e recebe o comprovante na hora. Nas próximas mensalidades, o cartão é cobrado sozinho; para trocar o cartão ou tirar 2ª via, use o app Pet Excellence 360.</p></div>
    <label class="aceite"><input type="checkbox" id="f-aceite"> <span>Li e concordo com o <a href="#" class="lk-contrato" style="color:var(--c)">contrato</a> (carências e o que não é coberto).</span></label>
-   <p class="erro oculto" id="erro1"></p><button class="bt" style="width:100%" id="bt-assinar">Receber código e assinar</button>
+   <p class="erro oculto" id="erro1"></p><button type="submit" class="bt" style="width:100%" id="bt-assinar">Receber código e assinar</button>
    <p class="prova" style="text-align:center;margin:10px 0 0">Ficou com dúvida? <a href="https://wa.me/5527992242932" target="_blank" rel="noopener" style="color:var(--c)">Fale no WhatsApp</a></p>
-  </div>
+  </form>
   <!-- passo 4 -->
   <div class="pa oculto" data-p="4" style="text-align:center">
    <h3 style="font-size:20px">Digite o código do seu e-mail</h3>
@@ -331,7 +335,7 @@ h1,h2,h3{font-weight:800}
   <div><b>Suporte avançado</b><span>Oxigenoterapia e transfusão (fora da cobertura; no Black, por reembolso).</span></div>
   <div><b>Especialistas</b><span>Equipe com intensivistas, cirurgiões e especialistas.</span></div>
  </div>
- <div style="text-align:center;margin-top:22px"><a class="bt" href="#simular">Simular meu plano</a></div></section>
+ <div style="text-align:center;margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="bt sec" href="https://www.univetvitoria.com.br/" target="_blank" rel="noopener">Conheça a Univet Vitória ›</a><a class="bt" href="#simular">Simular meu plano</a></div></section>
 <!-- DÚVIDAS -->
 <section id="duvidas">
  <div class="sec-t"><h2>Dúvidas rápidas</h2></div>
@@ -353,5 +357,5 @@ h1,h2,h3{font-weight:800}
 <dialog id="dlg-ctr"><div class="dlg-t"><b>Modelo do contrato</b><span class="ctr-pl"><button type="button" data-p="Gold">Gold</button><button type="button" data-p="Platinum">Platinum</button><button type="button" data-p="Black">Black</button></span><button id="ctr-pdf" class="bt sec" type="button">⬇ PDF</button><button id="dlg-x" class="bt sec" type="button">Fechar</button></div><iframe id="ctr-frame" title="Contrato"></iframe></dialog>
 <a class="classica" href="classica.html">versão anterior da página</a>
 <script src="assets/js/contrato360.js?v=1"></script>
-<script src="assets/js/venda360.js?v=5"></script>
+<script src="assets/js/venda360.js?v=6"></script>
 </body></html>
