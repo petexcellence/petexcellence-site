@@ -152,6 +152,10 @@ h1,h2,h3{font-weight:800}
 .erro{background:rgba(248,113,113,.14);border:1px solid rgba(248,113,113,.5);color:#FECACA;border-radius:12px;padding:10px 14px;font-size:14px;margin:10px 0}
 .vcob{background:none;border:0;color:var(--c);font:600 13.5px Inter;text-align:left;padding:0 0 12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.pl2[data-plano]{cursor:pointer}.ctr-click .card{cursor:pointer;transition:border-color .2s}.ctr-click .card:hover{border-color:var(--c)}.ctr-click .card h3:after{content:" ›";color:var(--c)}
 .pre{background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.4);border-radius:12px;padding:10px 12px;font-size:14px;margin:0 0 12px}.dica{font-size:12.5px;color:var(--m);margin:4px 0 0}.dica.ok{color:var(--ok)}.dica.al{color:#FBBF24}.asaas{background:rgba(127,211,230,.07);border:1px solid rgba(127,211,230,.3);border-radius:12px;padding:10px 12px;font-size:13px;margin-top:8px}.asaas p{margin:6px 0 0;color:#D7EAF0}#pets-ops{display:flex;flex-wrap:wrap;gap:8px}#pets-ops .op{flex:0 0 auto;padding:10px 14px}
+.acn{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 18px}.acn div{text-align:center;background:rgba(127,211,230,.06);border:1px solid rgba(127,211,230,.22);border-radius:16px;padding:14px 10px}.acn b{display:block;font:800 30px Inter;color:var(--c)}.acn span{font-size:12.5px;color:var(--m)}
+.eco{margin-top:22px;background:linear-gradient(160deg,rgba(52,211,153,.12),rgba(11,92,115,.25));border:1px solid rgba(52,211,153,.45);border-radius:22px;padding:22px}.eco h3{margin:0 0 4px;font:800 22px Inter}.eco-s{font-size:13px;color:var(--m);margin:4px 0 10px}.eco table{width:100%;border-collapse:collapse;font-size:14.5px}.eco td{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.08)}.eco td:last-child{text-align:right;white-space:nowrap;font-weight:600}.eco tr.t td{font-weight:700;border-bottom:0}.eco tr.pl td{color:var(--c)}.eco-b{margin:12px 0 4px;text-align:center;font:600 18px Inter}.eco-b b{display:block;font:800 40px Inter;color:var(--ok)}
+@media(max-width:600px){.acn{grid-template-columns:1fr 1fr 1fr;gap:8px}.acn b{font-size:22px}.acn span{font-size:11px}.eco{padding:16px}.eco table{font-size:13px}.eco-b b{font-size:32px}}
+#h1t{display:grid}#h1t .h1f{grid-area:1/1;opacity:0;transition:opacity 1s}#h1t .h1f.on{opacity:1}
 #dlg-cob{width:min(760px,96vw);max-height:90vh;padding:0;border:0;border-radius:20px;background:#0F3446;color:var(--t)}#dlg-cob::backdrop{background:rgba(0,0,0,.6)}
 .cb-t{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.12);background:#0F3446}.cb-t b{font:800 20px Inter}
 .cb-c{padding:16px 20px 20px}.cb-c h4{margin:18px 0 8px;font:700 15px Inter;color:var(--c)}.cb-c table{width:100%;border-collapse:collapse;font-size:13.5px}.cb-c th{text-align:left;color:var(--m);font-weight:600;padding:6px;border-bottom:1px solid rgba(255,255,255,.15)}.cb-c td{padding:7px 6px;border-bottom:1px solid rgba(255,255,255,.07)}.cb-c td:nth-child(n+2),.cb-c th:nth-child(n+2){text-align:center;white-space:nowrap}
@@ -171,7 +175,7 @@ h1,h2,h3{font-weight:800}
 
 <section class="hero">
  <div>
-  <h1>Saúde de referência,<br><b>ao seu alcance.</b></h1>
+  <h1 id="h1t"><span class="h1f on">Saúde de referência,<br><b>ao seu alcance.</b></span><span class="h1f">Agora é hora de cuidar<br><b>de quem cuida de você.</b></span><span class="h1f">Aqui tudo já está<br><b>autorizado.</b></span><span class="h1f">De dia ou de noite,<br><b>ele é da família.</b></span><span class="h1f">Cuidado de verdade,<br><b>todos os dias.</b></span></h1>
   <p class="aut-hero"><b>Aqui os procedimentos já estão autorizados.</b> O que está no seu plano, o veterinário indica e faz na hora.</p>
   
   <div class="checks"><span><i>✓</i>Sem guias</span><span><i>✓</i>Sem ligar para operadora</span><span><i>✓</i>Sem esperar aprovação</span><span><i>✓</i>Tudo no mesmo lugar, 24 h</span><span class="ok2"><i>✓</i>Aceitamos pets com doenças</span></div>
@@ -243,14 +247,25 @@ h1,h2,h3{font-weight:800}
  </div><div class="art"><img src="assets/img/nova/colagem.webp" alt=""></div></div></section>
 <!-- POR QUE -->
 <section id="porque" class="oculto">
- <div class="sec-t"><h2>Por que Pet Excellence</h2></div>
+ <div class="sec-t"><h2>Por que Pet Excellence</h2><p>Assistência completa, numa clínica que atende de verdade.</p></div>
+ <div class="acn"><div><b>1.500+</b><span>cirurgias por ano, de urgência, oncológicas e eletivas</span></div><div><b>1.000+</b><span>internações por ano, com equipe 24 h</span></div><div><b>24 h</b><span>consulta de urgência coberta, todos os dias</span></div></div>
  <div class="mot">
+  <div class="card"><div class="ic">💉</div><h3>Vacinas do ano incluídas</h3><p>V10 (ou V8) e antirrábica para cães; quádrupla felina e antirrábica para gatos. Sem carência, desde a ativação.</p></div>
   <div class="card"><div class="ic">✅</div><h3>Já autorizado</h3><p>O que está no plano, dentro da quantidade e fora da carência, já está liberado. Você só confirma o atendimento com o código do app.</p></div>
   <div class="card"><div class="ic">🏥</div><h3>Clínica 24 h</h3><p>Consulta de urgência coberta a qualquer hora. Equipe com intensivistas, cirurgiões e especialistas.</p></div>
   <div class="card"><div class="ic">📱</div><h3>Tudo no app</h3><p>Carteirinha digital, carências, o que já usou, mensalidades e quanto você economizou.</p></div>
   <div class="card"><div class="ic">💚</div><h3>Aceitamos doenças</h3><p>Pet com doença pré-existente também entra no plano, com as carências do contrato.</p></div>
   <div class="card"><div class="ic">💊</div><h3>Desconto na farmácia</h3><p>Assinante tem desconto na Drogavet nos remédios do dia a dia.</p></div>
   <div class="card"><div class="ic">🔓</div><h3>Sem amarras</h3><p>7 dias para desistir sem custo. Contrato claro, assinado online, enviado por e-mail.</p></div>
+ </div>
+
+ <div class="eco">
+  <h3>Veja quanto você economiza</h3>
+  <p class="eco-s">Exemplo real com os preços da tabela da clínica: cadela de até 10 kg no <b>Platinum</b>, num ano comum.</p>
+  <table><tr><td>3 consultas clínicas</td><td>R$ 540,00</td></tr><tr><td>Vacinas V10 e antirrábica</td><td>incluídas</td></tr><tr><td>Castração (OSH) com anestesia e centro cirúrgico</td><td>R$ 1.690,00</td></tr><tr><td>Internação de 48 h com medicação</td><td>R$ 1.460,00</td></tr>
+  <tr class="t"><td>No particular, a partir de</td><td>R$ 3.690,00</td></tr><tr class="t pl"><td>No Platinum, o ano inteiro (adesão + 12 mensalidades)</td><td>R$ 1.168,70</td></tr></table>
+  <div class="eco-b">Economia de <b>R$ 2.521,30</b> no ano</div>
+  <p class="eco-s">Exemplo ilustrativo, já fora das carências; valores da tabela particular da clínica em dezembro de 2026. Vacinas e exames somam ainda mais.</p>
  </div>
 </section>
 
@@ -259,7 +274,7 @@ h1,h2,h3{font-weight:800}
 <section class="rv"><div class="nums4">
  <div><b data-n="24">0</b><span>horas por dia, todos os dias</span></div>
  <div><b data-n="17" data-s="+">0</b><span>anos de medicina veterinária de qualidade</span></div>
- <div><b data-n="1000" data-s="+">0</b><span>cirurgias por ano na clínica</span></div>
+ <div><b data-n="1500" data-s="+">0</b><span>cirurgias por ano na clínica</span></div>
  <div><b data-n="0">0</b><span>dias de carência para consultas e vacinas</span></div></div></section>
 <section class="rv" id="app-sec"><div class="sec-t"><h2>Tudo na palma da mão</h2><p>O app Pet Excellence 360 vai com você para a clínica.</p></div>
  <div class="app"><div class="fone demo">
@@ -330,7 +345,7 @@ h1,h2,h3{font-weight:800}
  <div class="itens">
   <div><b>Atendimento 24 h</b><span>Todos os dias, com equipe presente.</span></div>
   <div><b>Internação</b><span>Com equipe presente e semi-intensivo.</span></div>
-  <div><b>Centro cirúrgico</b><span>Mais de 1.000 cirurgias por ano, com anestesia monitorada.</span></div>
+  <div><b>Centro cirúrgico</b><span>Mais de 1.500 cirurgias por ano: oncológicas, abdominais, torácicas, de urgência e eletivas, com anestesia monitorada.</span></div>
   <div><b>Diagnóstico</b><span>Exames laboratoriais e hemogasometria.</span></div>
   <div><b>Suporte avançado</b><span>Oxigenoterapia e transfusão (fora da cobertura; no Black, por reembolso).</span></div>
   <div><b>Especialistas</b><span>Equipe com intensivistas, cirurgiões e especialistas.</span></div>
@@ -357,5 +372,5 @@ h1,h2,h3{font-weight:800}
 <dialog id="dlg-ctr"><div class="dlg-t"><b>Modelo do contrato</b><span class="ctr-pl"><button type="button" data-p="Gold">Gold</button><button type="button" data-p="Platinum">Platinum</button><button type="button" data-p="Black">Black</button></span><button id="ctr-pdf" class="bt sec" type="button">⬇ PDF</button><button id="dlg-x" class="bt sec" type="button">Fechar</button></div><iframe id="ctr-frame" title="Contrato"></iframe></dialog>
 <a class="classica" href="classica.html">versão anterior da página</a>
 <script src="assets/js/contrato360.js?v=1"></script>
-<script src="assets/js/venda360.js?v=6"></script>
+<script src="assets/js/venda360.js?v=7"></script>
 </body></html>
