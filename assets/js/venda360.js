@@ -1,6 +1,6 @@
 
-const P={Gold:{p:[69.90,89.90,109.90],g:null,tag:'Saúde do dia a dia',it:['Consultas ilimitadas em horário comercial','Vacinas do ano','Medicação ambulatorial','Corte de unha'],cb:'Consulta + vacinas do ano no particular passam de R$ 600; no Gold estão incluídas.'},
- Platinum:{p:[89.90,129.90,149.90],g:[129.90,159.90,169.90],tag:'O mais escolhido',it:['Tudo do Gold','Exames de sangue, urina e fezes','Internação com medicação','Limpeza de tártaro','Cirurgia eletiva com anestesia'],cb:'Uma internação de 48 h no particular custa a partir de R$ 1.460; no Platinum está incluída, após a carência.'},
+const P={Gold:{p:[69.90,89.90,109.90],g:null,tag:'Saúde do dia a dia',it:['Consultas ilimitadas em horário comercial','Vacinas do ano','Medicação ambulatorial','Corte de unha'],cb:'3 consultas + vacinas do ano no particular passam de R$ 680; no Gold estão incluídas.'},
+ Platinum:{p:[89.90,129.90,149.90],g:[129.90,159.90,169.90],tag:'O mais escolhido',it:['Tudo do Gold','Exames de sangue, urina e fezes','Internação com medicação','Limpeza de tártaro','Cirurgia eletiva com anestesia'],cb:'Internação de 48 h com medicação no particular: R$ 910 (pet até 15 kg). No Platinum está incluída, após a carência.'},
  Black:{p:[289.90,339.90,399.90],g:[349.90,419.90,489.90],tag:'Cobertura completa',it:['Tudo do Platinum','2 diárias de semi-intensivo por ano','Reembolso de até R$ 500 por ano','Urgência fora do horário sem carência'],cb:'Para quem quer tranquilidade total: semi-intensivo e reembolso em qualquer clínica.'}};
 const S={esp:null,faixa:null,porte:null,plano:null,pag:'cartao',passo:1};
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
@@ -21,8 +21,8 @@ function planos(){const rec=S.faixa===2?'Black':'Platinum';if(!S.plano||!preco(S
   if(v)d.addEventListener('click',()=>{S.plano=n;planos();atualiza()});el.appendChild(d)});
  document.getElementById('res-t').textContent='Planos para '+(S.esp==='Gato'?'o seu gato':'o seu cão')+' · '+['até 6 anos','7 a 11 anos','12 anos ou mais'][S.faixa];
  atualiza()}
-function atualiza(){const v=preco(S.plano);const ex={Gold:'consultas e vacinas do ano',Platinum:'uma internação de 48 h',Black:'internação e semi-intensivo'}[S.plano];
- const part={Gold:600,Platinum:1460,Black:2600}[S.plano];
+function atualiza(){const v=preco(S.plano);const ex={Gold:'3 consultas e as vacinas do ano',Platinum:'um ano com limpeza de tártaro, exames e internação',Black:'tártaro, internação, semi-intensivo e reembolso'}[S.plano];
+ const part={Gold:685,Platinum:2625.8,Black:4680.8}[S.plano];
  document.getElementById('econ').innerHTML='<div><div class="prova">Só com '+ex+' no particular, você gastaria a partir de</div><b>'+brl(part)+'</b> <span class="prova">· no '+S.plano+' o ano custa '+brl(v*12)+'</span></div><button class="bt" id="bt-quero">Quero o '+S.plano+'</button>';
  document.getElementById('bt-quero').addEventListener('click',abreCompra);
  ['rs','br'].forEach(k=>{document.getElementById(k+'-plano').textContent='Pet Excellence '+S.plano+' · '+(S.esp==='Gato'?'gato':'cão');document.getElementById(k+'-valor').textContent=brl(v)+'/mês'});
@@ -153,3 +153,4 @@ document.querySelectorAll('#clinica .galeria>div').forEach(g=>{g.style.cursor='p
 // nome de quem enviou o link (colaborador logado no 360) – CEO 09/12/2026
 function mostraEnvio(nome){if(!nome)return;const h='💚 <b>'+cvEsc(nome)+'</b>, da equipe Univet Vitória, convida você para fazer parte da família Pet Excellence';['env-h','env-f'].forEach(id=>{$(id).innerHTML=h;$(id).classList.remove('oculto')})}
 (function(){const q=new URLSearchParams(location.search);if(q.get('c'))return;const v=(q.get('v')||'').trim();if(/^[A-Za-zÀ-ú]{3,20}$/.test(v))mostraEnvio(v.charAt(0).toUpperCase()+v.slice(1).toLowerCase())})();
+document.querySelectorAll('.eco-t button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.eco-t button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.eco-c').forEach(c=>c.classList.toggle('oculto',c.dataset.i!==b.dataset.i))}));

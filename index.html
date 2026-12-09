@@ -157,6 +157,7 @@ h1,h2,h3{font-weight:800}
 @media(max-width:600px){.acn{grid-template-columns:1fr 1fr 1fr;gap:8px}.acn b{font-size:22px}.acn span{font-size:11px}.eco{padding:16px}.eco table{font-size:13px}.eco-b b{font-size:32px}}
 #h1t{display:grid}#h1t .h1f{grid-area:1/1;opacity:0;transition:opacity 1s}#h1t .h1f.on{opacity:1}
 .envp{display:inline-block;line-height:1.4;margin:14px 0 0;background:rgba(10,37,51,.75);border:1px solid rgba(127,211,230,.35);border-radius:99px;padding:7px 14px;font-size:13.5px;color:var(--t)}.envp b{color:var(--c)}#env-f{margin:0 0 12px}
+.eco-t{display:flex;gap:6px;margin:8px 0 10px;flex-wrap:wrap}.eco-t button{flex:1;min-width:96px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);color:var(--t);border-radius:99px;padding:9px 10px;font:600 13.5px Inter;cursor:pointer}.eco-t button.on{background:var(--ok);border-color:var(--ok);color:#06281c}
 #dlg-cob{width:min(760px,96vw);max-height:90vh;padding:0;border:0;border-radius:20px;background:#0F3446;color:var(--t)}#dlg-cob::backdrop{background:rgba(0,0,0,.6)}
 .cb-t{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.12);background:#0F3446}.cb-t b{font:800 20px Inter}
 .cb-c{padding:16px 20px 20px}.cb-c h4{margin:18px 0 8px;font:700 15px Inter;color:var(--c)}.cb-c table{width:100%;border-collapse:collapse;font-size:13.5px}.cb-c th{text-align:left;color:var(--m);font-weight:600;padding:6px;border-bottom:1px solid rgba(255,255,255,.15)}.cb-c td{padding:7px 6px;border-bottom:1px solid rgba(255,255,255,.07)}.cb-c td:nth-child(n+2),.cb-c th:nth-child(n+2){text-align:center;white-space:nowrap}
@@ -263,11 +264,12 @@ h1,h2,h3{font-weight:800}
 
  <div class="eco">
   <h3>Veja quanto você economiza</h3>
-  <p class="eco-s">Exemplo real com os preços da tabela da clínica: cadela de até 10 kg no <b>Platinum</b>, num ano comum.</p>
-  <table><tr><td>3 consultas clínicas</td><td>R$ 540,00</td></tr><tr><td>Vacinas V10 e antirrábica</td><td>incluídas</td></tr><tr><td>Castração (OSH) com anestesia e centro cirúrgico</td><td>R$ 1.690,00</td></tr><tr><td>Internação de 48 h com medicação</td><td>R$ 1.460,00</td></tr>
-  <tr class="t"><td>No particular, a partir de</td><td>R$ 3.690,00</td></tr><tr class="t pl"><td>No Platinum, o ano inteiro (adesão + 12 mensalidades)</td><td>R$ 1.168,70</td></tr></table>
-  <div class="eco-b">Economia de <b>R$ 2.521,30</b> no ano</div>
-  <p class="eco-s">Exemplo ilustrativo, já fora das carências; valores da tabela particular da clínica em dezembro de 2026. Vacinas e exames somam ainda mais.</p>
+  <p class="eco-s">Exemplos com os preços da tabela particular da clínica: pet de até 6 anos e até 10 kg, num ano.</p>
+  <div class="eco-t"><button type="button" class="on" data-i="1">Com cirurgia</button><button type="button" data-i="2">Sem cirurgia</button><button type="button" data-i="3">No Black</button></div>
+  <div class="eco-c" data-i="1"><table><tr><td>Consulta clínica</td><td>R$ 180,00</td></tr><tr><td>Vacinas V10 e antirrábica</td><td>R$ 145,00</td></tr><tr><td>Perfil completo + EAS + glicose</td><td>R$ 335,80</td></tr><tr><td>Limpeza de tártaro (tartarectomia)</td><td>R$ 580,00</td></tr><tr><td>Anestesia inalatória + taxa do centro cirúrgico</td><td>R$ 930,00</td></tr><tr><td>Internação 1 dia + medicação da internação</td><td>R$ 455,00</td></tr><tr class="t"><td>No particular</td><td>R$ 2.625,80</td></tr><tr class="t pl"><td>No Platinum, o ano inteiro (adesão + 12 mensalidades)</td><td>R$ 1.168,70</td></tr></table><div class="eco-b">Economia de <b>R$ 1.457,10</b> no ano</div><p class="eco-s">A limpeza de tártaro vale para castrados ou não. No lugar dela, pode ser outra cirurgia da lista do plano, como a castração (OSH).</p></div>
+  <div class="eco-c oculto" data-i="2"><table><tr><td>Consulta clínica</td><td>R$ 180,00</td></tr><tr><td>Vacinas V10 e antirrábica</td><td>R$ 145,00</td></tr><tr><td>Perfil completo + EAS + glicose</td><td>R$ 335,80</td></tr><tr><td>Internação 2 dias (48 h)</td><td>R$ 520,00</td></tr><tr><td>Medicação da internação 2 dias</td><td>R$ 390,00</td></tr><tr class="t"><td>No particular</td><td>R$ 1.570,80</td></tr><tr class="t pl"><td>No Platinum, o ano inteiro (adesão + 12 mensalidades)</td><td>R$ 1.168,70</td></tr></table><div class="eco-b">Economia de <b>R$ 402,10</b> no ano</div><p class="eco-s">E as consultas em horário comercial são ilimitadas: cada consulta a mais é economia.</p></div>
+  <div class="eco-c oculto" data-i="3"><table><tr><td>Consulta clínica</td><td>R$ 180,00</td></tr><tr><td>Atendimento de emergência à noite</td><td>R$ 320,00</td></tr><tr><td>Vacinas V10 e antirrábica</td><td>R$ 145,00</td></tr><tr><td>Perfil completo + EAS + glicose</td><td>R$ 335,80</td></tr><tr><td>Limpeza de tártaro + anestesia + taxa do centro cirúrgico</td><td>R$ 1.510,00</td></tr><tr><td>Internação 2 dias + medicação</td><td>R$ 910,00</td></tr><tr><td>Semi-intensivo 2 diárias</td><td>R$ 780,00</td></tr><tr><td>Reembolso em outra clínica</td><td>R$ 500,00</td></tr><tr class="t"><td>No particular</td><td>R$ 4.680,80</td></tr><tr class="t pl"><td>No Black, o ano inteiro (adesão + 12 mensalidades)</td><td>R$ 3.768,70</td></tr></table><div class="eco-b">Economia de <b>R$ 912,10</b> no ano</div></div>
+  <p class="eco-s">Exemplos ilustrativos, já fora das carências; valores da tabela particular de dezembro de 2026. Pets maiores pagam mais no particular.</p>
  </div>
 </section>
 
@@ -374,5 +376,5 @@ h1,h2,h3{font-weight:800}
 <dialog id="dlg-ctr"><div class="dlg-t"><b>Modelo do contrato</b><span class="ctr-pl"><button type="button" data-p="Gold">Gold</button><button type="button" data-p="Platinum">Platinum</button><button type="button" data-p="Black">Black</button></span><button id="ctr-pdf" class="bt sec" type="button">⬇ PDF</button><button id="dlg-x" class="bt sec" type="button">Fechar</button></div><iframe id="ctr-frame" title="Contrato"></iframe></dialog>
 <a class="classica" href="classica.html">versão anterior da página</a>
 <script src="assets/js/contrato360.js?v=1"></script>
-<script src="assets/js/venda360.js?v=10"></script>
+<script src="assets/js/venda360.js?v=11"></script>
 </body></html>
