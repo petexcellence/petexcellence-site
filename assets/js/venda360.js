@@ -151,5 +151,5 @@ $('lk-asaas').addEventListener('click',e=>{e.preventDefault();$('asaas-txt').cla
 document.querySelectorAll('#clinica .galeria>div').forEach(g=>{g.style.cursor='pointer';g.title='Conheça a Univet Vitória';g.addEventListener('click',()=>window.open('https://www.univetvitoria.com.br/','_blank','noopener'))});
 
 // nome de quem enviou o link (colaborador logado no 360) – CEO 09/12/2026
-function mostraEnvio(nome){if(!nome)return;const h='💬 Link enviado por <b>'+cvEsc(nome)+'</b>, da equipe Univet Vitória';['env-h','env-f'].forEach(id=>{$(id).innerHTML=h;$(id).classList.remove('oculto')})}
+function mostraEnvio(nome){if(!nome)return;const h='💚 <b>'+cvEsc(nome)+'</b>, da equipe Univet Vitória, convida você para fazer parte da família Pet Excellence';['env-h','env-f'].forEach(id=>{$(id).innerHTML=h;$(id).classList.remove('oculto')})}
 (function(){const q=new URLSearchParams(location.search);if(q.get('c'))return;const v=(q.get('v')||'').trim();if(/^[A-Za-zÀ-ú]{3,20}$/.test(v))mostraEnvio(v.charAt(0).toUpperCase()+v.slice(1).toLowerCase())})();
