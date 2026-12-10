@@ -85,7 +85,7 @@ const CAT={
  consulta_hc:{n:'Consulta clínica 1 (horário comercial)',G:[0,0,1],P:[0,0,1],B:[0,0,1]},
  consulta_fh:{n:'Atendimento de emergência (consulta) – fora do horário comercial',G:[1,30,1],P:[1,30,1],B:[1,0,1]},
  vac_can_ad:{n:'Vacina V10 – Recombitek C8 ou V8 – adulto (dose anual)',G:[1,0,1],P:[1,0,1],B:[1,30,1]},
- vac_can_fi:{n:'Vacina V10 – Recombitek C8 ou V8 – filhote (esquema inicial)',G:[3,0,1],P:[3,0,1],B:[3,0,1]},
+ vac_can_fi:{n:'Vacina V10 – Recombitek C8 ou V8 – filhote (esquema inicial)',G:[4,0,1],P:[4,0,1],B:[4,0,1]},
  antirrabica:{n:'Vacina antirrábica – Rabisin',G:[1,0,1],P:[1,0,1],B:[1,0,1]},
  vac_fel_ad:{n:'Vacina – Feline v4 – adulto (dose anual), sem custo; ou quíntupla com FeLV (Purevax) abatendo o valor da Feline v4 – só 1 quíntupla por ciclo',G:[1,0,1],P:[1,0,1],B:[1,0,1]},
  vac_fel_fi:{n:'Vacina – Feline v4 – filhote (esquema inicial), sem custo; ou quíntupla com FeLV (Purevax) abatendo o valor da Feline v4 – só 1 quíntupla por ciclo',G:[2,0,1],P:[2,0,1],B:[2,0,1]},
