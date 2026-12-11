@@ -1,0 +1,5 @@
+// Galeria do Zé (antes inline; a política de segurança da página bloqueava script inline)
+(function(){var s=document.getElementById('ze');if(!s)return;var f=[].slice.call(s.querySelectorAll('.ze-f')),lb=document.getElementById('ze-lb'),im=lb.querySelector('img'),tx=lb.querySelector('p'),i=0;
+function ab(k){i=(k+f.length)%f.length;var e=f[i];im.src=e.querySelector('img').src;im.alt=e.querySelector('img').alt;tx.textContent=e.querySelector('figcaption').textContent;lb.hidden=false}
+f.forEach(function(e,k){e.addEventListener('click',function(){ab(k)})});lb.querySelector('.ze-x').onclick=function(){lb.hidden=true};lb.querySelector('.ze-p').onclick=function(ev){ev.stopPropagation();ab(i-1)};lb.querySelector('.ze-n').onclick=function(ev){ev.stopPropagation();ab(i+1)};
+lb.addEventListener('click',function(ev){if(ev.target===lb)lb.hidden=true});document.addEventListener('keydown',function(ev){if(lb.hidden)return;if(ev.key==='Escape')lb.hidden=true;if(ev.key==='ArrowLeft')ab(i-1);if(ev.key==='ArrowRight')ab(i+1)})})();

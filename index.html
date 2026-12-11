@@ -228,9 +228,9 @@ h1,h2,h3{font-weight:800}
    <div class="g2"><div class="campo"><label>CPF</label><input id="f-cpf" name="cpf" inputmode="numeric" autocomplete="on" placeholder="000.000.000-00"></div><div class="campo"><label>WhatsApp</label><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(27) 99999-9999"></div></div>
    <div class="campo"><label>E-mail (o código de assinatura chega aqui)</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="seu@email.com"></div>
    <div class="campo oculto" id="c-pets"><label>Qual pet vai entrar no plano?</label><div class="ops" id="pets-ops"></div></div>
-   <div class="g2"><div class="campo"><label>Nome do pet</label><input id="f-pet" autocomplete="off" placeholder="Ex.: Mel"></div><div class="campo"><label>Sexo do pet</label><select id="f-sexo"><option>Fêmea</option><option>Macho</option></select></div></div>
+   <div class="g2"><div class="campo"><label>Nome do pet</label><input id="f-pet" autocomplete="off" placeholder="Ex.: Mel"></div><div class="campo"><label>Sexo do pet</label><select id="f-sexo"><option value="">Selecione</option><option>Fêmea</option><option>Macho</option></select></div></div>
    <div class="campo"><label>Data de nascimento do pet <small style="color:var(--m)">(se não souber, coloque uma data aproximada: conferimos na clínica)</small></label><input id="f-nasc" type="date" autocomplete="off"><p class="dica" id="nasc-txt"></p></div>
-   <div class="g2"><div class="campo"><label>CEP</label><input id="f-cep" name="postal-code" inputmode="numeric" autocomplete="postal-code" placeholder="29000-000"></div><div class="campo"><label>Número</label><input id="f-num" name="address-line2" autocomplete="address-line2" placeholder="123, apto"></div></div><p class="dica" id="cep-txt">Digite o CEP: o endereço aparece sozinho.</p>
+   <div class="g2"><div class="campo"><label>CEP</label><input id="f-cep" name="postal-code" inputmode="numeric" autocomplete="postal-code" placeholder="29000-000"></div><div class="campo"><label>Número</label><input id="f-num" name="address-line2" autocomplete="address-line2" placeholder="123, apto"></div></div><p class="dica" id="cep-txt" style="margin-bottom:10px">Digite o CEP: o endereço aparece sozinho.</p>
    <div class="campo" id="c-end"><label>Endereço</label><input id="f-end" name="address-line1" autocomplete="address-line1" placeholder="Preenche sozinho pelo CEP (pode corrigir)"></div>
    <label style="display:block;font-size:13px;color:var(--m);margin:6px 0 8px">Como prefere pagar?</label>
    <div class="ops c2" data-q="pag"><button type="button" class="op on" data-v="cartao">💳 Cartão<small>mensal automático</small></button><button type="button" class="op" data-v="pix">⚡ Pix<small>confirmação na hora</small></button></div>
@@ -333,7 +333,7 @@ h1,h2,h3{font-weight:800}
  <div class="pls">
   <div class="card pl2 gld" data-plano="Gold"><div class="nm"><img class="pl-logo" src="assets/img/planos/gold360.png" alt="">Gold</div><div class="sb">Saúde do dia a dia</div><div class="pz">a partir de <b>R$ 69,90</b>/mês</div>
    <ul><li>Consultas ilimitadas em horário comercial, cada uma com retorno em até 30 dias</li><li>Vacinas do ano</li><li>Medicação ambulatorial e corte de unha</li></ul><button class="vcob" type="button">Ver tudo que cobre, quantidades e carências ›</button><a class="bt sec" href="#simular">Simular o Gold</a></div>
-  <div class="card pl2 dest plt" data-plano="Platinum"><span class="tg">MAIS ESCOLHIDO</span><div class="nm"><img class="pl-logo" src="assets/img/planos/platinum360.png" alt="">Platinum</div><div class="sb">Proteção completa</div><div class="pz">a partir de <b>R$ 89,90</b>/mês</div>
+  <div class="card pl2 dest plt" data-plano="Platinum"><span class="tg">MAIS ESCOLHIDO</span><div class="nm"><img class="pl-logo" src="assets/img/planos/platinum360.png" alt="">Platinum</div><div class="sb">O mais escolhido</div><div class="pz">a partir de <b>R$ 89,90</b>/mês</div>
    <ul><li>Tudo do Gold</li><li>Exames de sangue, urina e fezes</li><li>Internação com medicação</li><li>Limpeza de tártaro e cirurgia com anestesia</li></ul><button class="vcob" type="button">Ver tudo que cobre, quantidades e carências ›</button><a class="bt" href="#simular">Simular o Platinum</a></div>
   <div class="card pl2 blk" data-plano="Black"><span class="tg tg-b">TRANQUILIDADE TOTAL</span><div class="nm"><img class="pl-logo" src="assets/img/planos/black360.png" alt="">Black</div><div class="sb">O mais completo</div><div class="pz">a partir de <b>R$ 289,90</b>/mês</div>
    <ul><li>Tudo do Platinum</li><li><b>2 diárias de semi-intensivo</b> por ano</li><li><b>Reembolso de até R$ 500</b> por ano, em qualquer clínica</li><li>Urgência fora do horário sem carência</li></ul><button class="vcob" type="button">Ver tudo que cobre, quantidades e carências ›</button><a class="bt sec" href="#simular">Simular o Black</a></div>
@@ -390,10 +390,7 @@ h1,h2,h3{font-weight:800}
 .ze-lb img{max-width:min(92vw,900px);max-height:78vh;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.5)}.ze-lb p{color:#fff;font:600 15px Inter,system-ui,sans-serif;margin:14px 0 0}
 .ze-lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:50%;width:46px;height:46px;font-size:26px;cursor:pointer}.ze-x{top:16px;right:16px}.ze-p{left:12px;top:50%}.ze-n{right:12px;top:50%}
 </style>
-<script>(function(){var s=document.getElementById('ze');if(!s)return;var f=[].slice.call(s.querySelectorAll('.ze-f')),lb=document.getElementById('ze-lb'),im=lb.querySelector('img'),tx=lb.querySelector('p'),i=0;
-function ab(k){i=(k+f.length)%f.length;var e=f[i];im.src=e.querySelector('img').src;im.alt=e.querySelector('img').alt;tx.textContent=e.querySelector('figcaption').textContent;lb.hidden=false}
-f.forEach(function(e,k){e.addEventListener('click',function(){ab(k)})});lb.querySelector('.ze-x').onclick=function(){lb.hidden=true};lb.querySelector('.ze-p').onclick=function(ev){ev.stopPropagation();ab(i-1)};lb.querySelector('.ze-n').onclick=function(ev){ev.stopPropagation();ab(i+1)};
-lb.addEventListener('click',function(ev){if(ev.target===lb)lb.hidden=true});document.addEventListener('keydown',function(ev){if(lb.hidden)return;if(ev.key==='Escape')lb.hidden=true;if(ev.key==='ArrowLeft')ab(i-1);if(ev.key==='ArrowRight')ab(i+1)})})();</script>
+<script src="assets/js/ze360.js?v=1"></script>
 
 <!-- DÚVIDAS -->
 <section id="duvidas">
@@ -421,6 +418,6 @@ lb.addEventListener('click',function(ev){if(ev.target===lb)lb.hidden=true});docu
 <dialog id="dlg-cob"><div class="cb-t"><b id="cb-nm"></b><button id="cb-x" class="bt sec" type="button">Fechar</button></div><div class="cb-c" id="cb-c"></div></dialog>
 <dialog id="dlg-ctr"><div class="dlg-t"><b>Modelo do contrato</b><span class="ctr-pl"><button type="button" data-p="Gold">Gold</button><button type="button" data-p="Platinum">Platinum</button><button type="button" data-p="Black">Black</button></span><button id="ctr-pdf" class="bt sec" type="button">⬇ PDF</button><button id="dlg-x" class="bt sec" type="button">Fechar</button></div><iframe id="ctr-frame" title="Contrato"></iframe></dialog>
 <a class="classica" href="classica.html">versão anterior da página</a>
-<script src="assets/js/contrato360.js?v=22"></script>
-<script src="assets/js/venda360.js?v=41"></script>
+<script src="assets/js/contrato360.js?v=23"></script>
+<script src="assets/js/venda360.js?v=42"></script>
 <script src="assets/js/perto360.js?v=4" defer></script><script src="assets/js/canc360.js?v=1" defer></script><script src="assets/js/demo360.js?v=3" defer></script></body></html>

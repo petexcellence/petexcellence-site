@@ -30,7 +30,7 @@ function atualiza(){const v=preco(S.plano);const ex={Gold:'3 consultas e as vaci
 function abreCompra(){mostra('compra');rola('compra')}
 new IntersectionObserver(es=>es.forEach(e=>document.getElementById('barra').style.visibility='visible'),{threshold:.05}).observe(document.getElementById('compra'));
 document.getElementById('br-bt').addEventListener('click',abreCompra);
-function passo(n){S.passo=n;document.querySelectorAll('.pa').forEach(p=>p.classList.toggle('oculto',+p.dataset.p!==n));document.querySelectorAll('.ps').forEach((s,i)=>s.classList.toggle('on',i<(n>1?2:1)));}
+function passo(n){S.passo=n;if(n>=5){const br=document.getElementById('barra');if(br){br.classList.remove('on');document.body.classList.remove('com-barra')}}document.querySelectorAll('.pa').forEach(p=>p.classList.toggle('oculto',+p.dataset.p!==n));document.querySelectorAll('.ps').forEach((s,i)=>s.classList.toggle('on',i<(n>1?2:1)));}
 
 
 
@@ -78,7 +78,7 @@ function dadosContrato(c,aceite){return {numero:'(definido na ativação)',plano
 let ctrPlano=null;
 function mostraContrato(){const pl=ctrPlano||S.plano||'Platinum';const sv=S.plano,sp=S.porte;S.plano=pl;if(S.faixa===null){S.faixa=0;S.porte='p';S.esp='Cão'}if(S.porte==='g'&&pl==='Gold')S.porte='p';const c=dados('');S.plano=sv;S.porte=sp;c.plano=pl;if(S.faixa===null){c.faixa=FX[0];c.porte='até 15 kg';c.especie='Cão'}
  const d=dadosContrato(c,null);if(!d.valor){const t={Gold:69.9,Platinum:89.9,Black:289.9}[pl];d.valor=t}
- $('ctr-frame').srcdoc=cvHTML(d,CAT,NAO_COBRE,LOGO_CV,FOTO_CV);document.querySelectorAll('.ctr-pl button').forEach(b=>b.classList.toggle('on',b.dataset.p===pl))}
+ const fr=$('ctr-frame');fr.onload=()=>{const dd=fr.contentDocument;(dd.fonts&&dd.fonts.ready?dd.fonts.ready:Promise.resolve()).then(()=>setTimeout(()=>paginarCV(dd),80))};fr.srcdoc=cvHTML(d,CAT,NAO_COBRE,LOGO_CV,FOTO_CV);document.querySelectorAll('.ctr-pl button').forEach(b=>b.classList.toggle('on',b.dataset.p===pl))}
 function abreDlg(id){try{$(id).showModal()}catch(_){$(id).setAttribute('open','')}}
 function fechaDlg(id){try{$(id).close()}catch(_){$(id).removeAttribute('open')}}
 function abreContrato(e,pl){e&&e.preventDefault&&e.preventDefault();ctrPlano=pl||null;mostraContrato();abreDlg('dlg-ctr')}
@@ -122,7 +122,7 @@ async function post(o){try{const r=await fetch(API,{method:'POST',headers:{'Cont
 function erro(id,t){const e=$(id);if(!t){e.classList.add('oculto');return}e.textContent=t;e.classList.remove('oculto')}
 ['f-cpf','f-tel','f-cep'].forEach(id=>$(id).addEventListener('input',e=>{let v=dig(e.target.value);if(id==='f-cpf')v=v.slice(0,11).replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');if(id==='f-tel')v=v.slice(0,11).replace(/^(\d{2})(\d)/,'($1) $2').replace(/(\d{5})(\d{1,4})$/,'$1-$2');if(id==='f-cep')v=v.slice(0,8).replace(/(\d{5})(\d)/,'$1-$2');e.target.value=v}));
 $('form-dados').addEventListener('submit',async ev=>{ev.preventDefault();const c=dados(aceiteAgora()),f=[];
- if(c.tutor.split(/\s+/).length<2)f.push('nome completo');if(dig(c.cpf).length!==11&&!(CLI.c&&c.cpf===CLI.cpf))f.push('CPF');if(!c.nasc)f.push('data de nascimento do pet');if(dig(c.tel).length<10)f.push('WhatsApp com DDD');if(!/^\S+@\S+\.\S+$/.test(c.email))f.push('e-mail');if(!c.pet)f.push('nome do pet');if(!c.end)f.push('endereço (digite o CEP)');if(!$('f-aceite').checked)f.push('“Li e concordo”');
+ if(c.tutor.split(/\s+/).length<2)f.push('nome completo');if(dig(c.cpf).length!==11&&!(CLI.c&&c.cpf===CLI.cpf))f.push('CPF');if(!c.nasc)f.push('data de nascimento do pet');if(dig(c.tel).length<10)f.push('WhatsApp com DDD');if(!/^\S+@\S+\.\S+$/.test(c.email))f.push('e-mail');if(!c.pet)f.push('nome do pet');if(!$('f-sexo').value)f.push('sexo do pet');if(!c.end)f.push('endereço (digite o CEP)');if(!$('f-aceite').checked)f.push('“Li e concordo”');
  if(!S.plano||!preco(S.plano))f.push('simulação do plano');
  if(f.length){erro('erro1','Falta: '+f.join(', ')+'.');return}erro('erro1','');
  const b=$('bt-assinar');b.disabled=true;b.textContent='Enviando…';const r=await post({acao:'iniciar',dados:Object.assign(c,{aceite:aceiteAgora()})});b.disabled=false;b.textContent='Receber código e assinar';
@@ -181,3 +181,6 @@ document.querySelectorAll('[data-compart]').forEach(b=>b.addEventListener('click
 function abreSim(){const e=document.getElementById('sim-sec');if(e&&e.classList.contains('oculto')){e.classList.remove('oculto');e.classList.add('surge')}}
 document.addEventListener('click',ev=>{const a=ev.target.closest&&ev.target.closest('a[href="#simular"]');if(!a)return;ev.preventDefault();const mp=(a.textContent||'').match(/Simular o (Gold|Platinum|Black)/);if(mp){S.plano=mp[1];if(S.faixa!==null&&S.porte)try{planos()}catch(_){}}abreSim();setTimeout(()=>document.getElementById('simular').scrollIntoView({behavior:'smooth',block:'start'}),60)},true);
 (function(){const q=new URLSearchParams(location.search);if(q.get('c')||q.get('teste')||location.hash==='#simular')abreSim()})();
+
+// Some o aviso de 'Falta: …' assim que a pessoa volta a preencher (verificação 11/12/2026)
+document.getElementById('form-dados').addEventListener('input',()=>{const e=document.getElementById('erro1');if(e)e.classList.add('oculto')});
