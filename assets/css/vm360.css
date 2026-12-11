@@ -1,0 +1,39 @@
+/* Pet Excellence 360 nos tons da família 360 (VetMatch 360) – prova de 08/12/2026
+   azul-noite #0A2533 com grade, petróleo #0B5C73/#0E7C99, ciano #7FD3E6, laranja #FF7A1A */
+:root{--night:#0A2533;--night-2:#0D3142;--ink:#F2F7FA;--mist:#C9DCE4;--line:rgba(127,211,230,.16);--cyan:#7FD3E6;--vio:#0E7C99;
+  --grad:linear-gradient(92deg,#7FD3E6,#2FB4D1 70%);--glass:rgba(255,255,255,.05);--glass2:rgba(255,255,255,.09);--or:#FF7A1A}
+html:not([data-tema=claro]) body{background-color:#0A2533!important;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px)!important;background-size:36px 36px!important;background-attachment:fixed!important}
+.hero{background:radial-gradient(60% 80% at 85% 25%,rgba(14,124,153,.35) 0%,transparent 70%)!important}
+.kicker{color:var(--or)!important}.kicker::before{background:var(--or)!important}
+.btn{background:var(--or)!important;color:#fff!important;box-shadow:0 10px 26px rgba(255,122,26,.28)!important}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:rgba(255,255,255,.05)!important;color:var(--ink)!important;border:1px solid rgba(255,255,255,.28)!important;box-shadow:none!important}
+.seg button[aria-pressed="true"],.pills button[aria-pressed="true"]{background:#0E7C99!important;color:#fff!important;border-color:#0E7C99!important}
+.autz{background:rgba(14,124,153,.12)!important;border-block:1px solid var(--line)}
+.plan.pick,.plan[aria-pressed="true"]{border-color:var(--or)!important}
+input,select,textarea{border-radius:12px}
+html:not([data-tema=claro]) input,html:not([data-tema=claro]) select,html:not([data-tema=claro]) textarea{background:rgba(255,255,255,.06)}
+input:focus,select:focus,textarea:focus{outline:2px solid #7FD3E6;outline-offset:1px}
+
+/* Formulário mais curto (CEO, 08/12/2026: "o caminho para preencher está longo") */
+.vm-oculto{display:none!important}
+.vm-aceita{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;background:rgba(52,211,153,.09);border:1px solid rgba(52,211,153,.35);border-radius:14px;padding:12px 14px;font-size:14.5px;color:var(--ink)}
+.vm-aceita b{color:#34D399}
+.vm-aceita svg{flex:0 0 22px;width:22px;height:22px;color:#34D399;margin-top:1px}
+#racaLista{display:none}
+.full:focus-within #racaLista,#racaBusca:not(:placeholder-shown)~#racaLista{display:flex;max-height:140px;overflow:auto}
+.etapa{border-top:0!important}
+.form{gap:12px!important}
+@media (max-width:700px){
+  .form{grid-template-columns:1fr!important;padding:16px!important}
+  .form .actions{flex-direction:column}.form .actions .btn{width:100%}
+  .hero h1{font-size:clamp(36px,10vw,52px)!important}
+  .hero-body{margin-top:24px!important}
+}
+#howtoWa{display:none!important}
+.form .etapa{grid-column:1/-1!important}
+/* Logo Pet Excellence 360 no jeito do VetMatch: selo à esquerda e "360" em pílula laranja depois do nome (CEO, 08/12/2026) */
+.pe360 .b360{background:linear-gradient(135deg,#7FD3E6,#0E7C99)!important;color:#0A2533!important;box-shadow:0 6px 18px rgba(14,124,153,.35)!important}
+.pe360 .gt{display:inline-block;background:#FF7A1A!important;-webkit-text-fill-color:#fff!important;color:#fff!important;font-size:.5em!important;font-weight:800!important;line-height:1;border-radius:7px;padding:4px 7px;vertical-align:.45em;margin-left:6px;letter-spacing:0}
+.pe360 .pe-ex{color:#7FD3E6!important;-webkit-text-fill-color:#7FD3E6!important}
+html[data-tema=claro] .pe360 .pe-ex{color:#0E7C99!important;-webkit-text-fill-color:#0E7C99!important}
