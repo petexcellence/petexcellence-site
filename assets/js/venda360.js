@@ -151,6 +151,7 @@ $('f-nasc').addEventListener('change',()=>{const d=$('f-nasc').value,t=$('nasc-t
 $('lk-asaas').addEventListener('click',e=>{e.preventDefault();$('asaas-txt').classList.toggle('oculto')});
 // link pessoal enviado pelo 360 (?c=): cadastro já preenchido
 (async function(){const c=new URLSearchParams(location.search).get('c');if(!c)return;const r=await post({acao:'cliente',c});if(!r.ok){return}
+ if(r.previa){const b=document.createElement('div');b.textContent='Prévia da direção: o código e o contrato vão para '+(r.previaEmail||'o seu e-mail')+', valor simbólico, sem cobrança. O cliente não recebe nada.';b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:9999;background:#FBBF24;color:#1a1200;font:600 13px Inter,system-ui,sans-serif;padding:8px 12px;text-align:center';document.body.appendChild(b)}
  CLI.c=c;CLI.cpf=r.cpf;mostraEnvio(r.vendedor||(()=>{const v=new URLSearchParams(location.search).get('v')||'';return /^[A-Za-z]{3,20}$/.test(v)?v.charAt(0)+v.slice(1).toLowerCase():''})());const put=(id,v)=>{if(v&&!$(id).value){$(id).value=v;$(id).dispatchEvent(new Event('input',{bubbles:true}))}};
  put('f-nome',r.nome);put('f-email',r.email);put('f-tel',r.tel);if(r.cpf){$('f-cpf').value=r.cpf;$('f-cpf').addEventListener('focus',function(){if(this.value===CLI.cpf){this.value='';CLI.cpf='#'}},{once:true})}
  if(r.cep){$('f-cep').value=r.cep.replace(/(\d{5})(\d)/,'$1-$2');cepUlt=r.cep}if(r.end){$('f-end').value=r.end;$('cep-txt').className='dica ok';$('cep-txt').textContent='✓ Endereço do seu cadastro. Confira e informe o número.'}else buscaCep();
