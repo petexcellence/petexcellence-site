@@ -36,10 +36,10 @@ function passo(n){S.passo=n;if(n>=5){const br=document.getElementById('barra');i
 
 
 
-let cepUlt='';async function buscaCep(){const c=document.getElementById('f-cep').value.replace(/\D/g,''),tx=document.getElementById('cep-txt');if(c.length!==8||c===cepUlt)return;cepUlt=c;tx.className='dica';tx.textContent='Buscando o endereço…';
+let cepUlt='';async function buscaCep(){const c=document.getElementById('f-cep').value.replace(/\D/g,''),tx=document.getElementById('cep-txt');if(c.length!==8||c===cepUlt)return;cepUlt=c;const f0=document.getElementById('f-end');f0.placeholder='Buscando o endereço…';tx.style.display='none';
  let e=null;try{const r=await fetch('https://viacep.com.br/ws/'+c+'/json/');const j=await r.json();if(!j.erro&&j.localidade)e=[j.logradouro,j.bairro,j.localidade+'/'+j.uf]}catch(_){}
  if(!e){try{const r=await fetch('https://brasilapi.com.br/api/cep/v1/'+c);const j=await r.json();if(j.city)e=[j.street,j.neighborhood,j.city+'/'+j.state]}catch(_){}}
- const f=document.getElementById('f-end');if(e){f.value=e.filter(Boolean).join(', ');tx.className='dica ok';tx.textContent='✓ Endereço encontrado. Confira e informe o número.';setTimeout(()=>{try{document.getElementById('f-num').focus()}catch(_){}},50)}else{tx.className='dica al';tx.textContent='Não achamos esse CEP. Escreva o endereço abaixo.';f.focus()}}
+ const f=document.getElementById('f-end');if(e){f.value=e.filter(Boolean).join(', ');f.placeholder='Aparece sozinho pelo CEP';setTimeout(()=>{try{document.getElementById('f-num').focus()}catch(_){}},50)}else{f.value='';f.placeholder='Escreva o endereço (rua, bairro e cidade)';f.focus()}}
 ['input','change','blur'].forEach(ev=>document.getElementById('f-cep').addEventListener(ev,buscaCep));
 
 document.getElementById('bt-sim').addEventListener('click',()=>{const b=document.getElementById('simular');setTimeout(()=>{b.classList.remove('pisca');void b.offsetWidth;b.classList.add('pisca')},500)});
@@ -159,7 +159,7 @@ $('lk-asaas').addEventListener('click',e=>{e.preventDefault();$('asaas-txt').cla
  if(r.previa){const b=document.createElement('div');b.textContent='Prévia da direção: o código e o contrato vão para '+(r.previaEmail||'o seu e-mail')+', valor simbólico, sem cobrança. O cliente não recebe nada.';b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:9999;background:#FBBF24;color:#1a1200;font:600 13px Inter,system-ui,sans-serif;padding:8px 12px;text-align:center';document.body.appendChild(b)}
  CLI.c=c;CLI.cpf=r.cpf;mostraEnvio(r.vendedor||(()=>{const v=new URLSearchParams(location.search).get('v')||'';return /^[A-Za-z]{3,20}$/.test(v)?v.charAt(0)+v.slice(1).toLowerCase():''})());const put=(id,v)=>{if(v&&!$(id).value){$(id).value=v;$(id).dispatchEvent(new Event('input',{bubbles:true}))}};
  put('f-nome',r.nome);put('f-email',r.email);put('f-tel',r.tel);if(r.cpf){$('f-cpf').value=r.cpf;$('f-cpf').addEventListener('focus',function(){if(this.value===CLI.cpf){this.value='';CLI.cpf='#'}},{once:true})}
- if(r.cep){$('f-cep').value=r.cep.replace(/(\d{5})(\d)/,'$1-$2');cepUlt=r.cep}if(r.end){$('f-end').value=r.end;$('cep-txt').className='dica ok';$('cep-txt').textContent='✓ Endereço do seu cadastro. Confira e informe o número.'}else buscaCep();
+ if(r.cep){$('f-cep').value=r.cep.replace(/(\d{5})(\d)/,'$1-$2');cepUlt=r.cep}if(r.end){$('f-end').value=r.end}else buscaCep();
  const pets=r.pets||[];const escolhe=pt=>{CLI.raca=pt.r;CLI.kg=pt.kg;$('f-pet').value=pt.n||'';if(/^m/i.test(pt.s||''))$('f-sexo').value='Macho';else if(/^f/i.test(pt.s||''))$('f-sexo').value='Fêmea';
   const esp=/gat|fel/i.test(pt.e||'')?'Gato':'Cão';S.esp=esp;marca('esp',esp);mostra('q-idade');
   if(pt.kg){const g=+pt.kg>15?'g':'p';S.porte=g;marca('porte',g)}
