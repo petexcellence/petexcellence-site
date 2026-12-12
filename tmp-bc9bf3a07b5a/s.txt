@@ -78,7 +78,8 @@ begin
   elsif v = 'pendentes' then
     return coalesce((select jsonb_agg(jsonb_build_object('contrato_id', c.id, 'numero', c.numero, 'pet', c.pet, 'tutor', c.tutor, 'plano', c.plano, 'forma', c.forma_pagamento,
         'adesao', c.adesao_valor, 'mensalidade', c.mensalidade, 'adesao_em', c.adesao_em, 'asaas_adesao', c.asaas_adesao, 'asaas_assinatura', c.asaas_assinatura,
-        'afiliado_id', af.id, 'tipo', af.tipo, 'nome', af.nome, 'cpf', af.cpf, 'cnpj', af.cnpj, 'k_id', k.id, 'k_sit', k.situacao))
+        'afiliado_id', af.id, 'tipo', af.tipo, 'nome', af.nome, 'cpf', af.cpf, 'cnpj', af.cnpj, 'k_id', k.id, 'k_sit', k.situacao,
+        'comercial', (select i.dados->'vendas'->(c.id::text)->>'comercial' from public.indicadores i where i.chave = 'plano_comissoes')))
       from public.plano_contratos c join public.afiliados af on af.codigo = c.dados_venda->>'vendedor'
       left join public.afiliado_comissoes k on k.contrato_id = c.id
       where c.venda_online and coalesce((c.dados_venda->>'teste_ceo')::boolean,false) = false and c.status in ('Ativo','Cancelado') and (k.id is null or k.situacao = 'aguardando')), '[]'::jsonb);
@@ -88,10 +89,10 @@ begin
       'irrf', coalesce((select sum(irrf) from public.afiliado_comissoes where afiliado_id = (p->>'afiliado_id')::uuid and mes_ref = p->>'mes' and situacao in ('liberada','agendada','paga')),0));
   elsif v = 'gravar_comissao' then
     insert into public.afiliado_comissoes (afiliado_id, contrato_id, numero, pet, cliente, plano, adesao_liquida, pct, bruto, inss, irrf, liquido, situacao, motivo, liberada_em, mes_ref, rpa_html)
-    values ((p->>'afiliado_id')::uuid, (p->>'contrato_id')::uuid, p->>'numero', p->>'pet', p->>'cliente', p->>'plano', nullif(p->>'adesao_liquida','')::numeric, 60,
+    values ((p->>'afiliado_id')::uuid, (p->>'contrato_id')::uuid, p->>'numero', p->>'pet', p->>'cliente', p->>'plano', nullif(p->>'adesao_liquida','')::numeric, coalesce(nullif(p->>'pct','')::numeric, 60),
       nullif(p->>'bruto','')::numeric, coalesce(nullif(p->>'inss','')::numeric,0), coalesce(nullif(p->>'irrf','')::numeric,0), nullif(p->>'liquido','')::numeric,
       p->>'situacao', p->>'motivo', case when p->>'situacao' = 'liberada' then now() end, p->>'mes', p->>'rpa')
-    on conflict (contrato_id) do update set adesao_liquida = excluded.adesao_liquida, bruto = excluded.bruto, inss = excluded.inss, irrf = excluded.irrf, liquido = excluded.liquido,
+    on conflict (contrato_id) do update set adesao_liquida = excluded.adesao_liquida, pct = excluded.pct, bruto = excluded.bruto, inss = excluded.inss, irrf = excluded.irrf, liquido = excluded.liquido,
       situacao = excluded.situacao, motivo = excluded.motivo, liberada_em = excluded.liberada_em, mes_ref = excluded.mes_ref, rpa_html = excluded.rpa_html
     where afiliado_comissoes.situacao = 'aguardando';
     if p->>'situacao' = 'liberada' then
