@@ -214,3 +214,7 @@ document.addEventListener('click',ev=>{const a=ev.target.closest&&ev.target.clos
 
 // Some o aviso de 'Falta: …' assim que a pessoa volta a preencher (verificação 11/12/2026)
 document.getElementById('form-dados').addEventListener('input',()=>{const e=document.getElementById('erro1');if(e)e.classList.add('oculto')});
+// prévia da tela de pagamento para a direção ver sem pagar nada (?previa-pag): pendente → adesão paga (cinza) → tudo pago (Parabéns)
+(function(){if(!/[?&]previa-pag/.test(location.search))return;const st={id:'',token:'',numero:'PE-2026-PREVIA',enviado:true,links:{adesao:'#',mensalidade:'#'},adesao:89.9,mensalidade:89.9,total:179.8,forma:'combinado',nome:'Ana',pet:'Mica',t:Date.now()};
+ const ir=()=>{try{mostra('compra');passo(5);pagTela(st,{});$('fim').scrollIntoView({block:'center'});setTimeout(()=>pagTela(st,{adesao_paga:true}),4000);setTimeout(()=>pagTela(st,{adesao_paga:true,mensalidade_paga:true,status:'Ativo',nome:'Ana',pet:'Mica'}),8000)}catch(e){}};
+ if(document.readyState==='complete')ir();else addEventListener('load',ir)})();
