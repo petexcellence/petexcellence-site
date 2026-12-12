@@ -66,9 +66,9 @@ let tok=0;async function roda(t){const vivo=()=>t===tok;while(vivo()){ir(1);fora
 ir(3);await w(600);const eh=document.getElementById('exh');mover(eh);await w(550);toque(eh);await w(280);if(!vivo())return;
 ir(4);fora();await w(2000);if(!vivo())return;
 ir(2);await w(600);const bp=document.getElementById('btp');mover(bp);await w(550);toque(bp);await w(1000);fora();await w(500);if(!vivo())return;
-ir(5);await w(400);{const f=document.querySelector('.sc[data-sc="5"] .fr');if(f){mover(f);await w(500);toque(f)}}await w(1100);fora();if(!vivo())return;
-ir(8);avisa('Hora do remédio da Mica: 8h.',2600);await w(1200);const ag=document.getElementById('agr');if(ag){mover(ag);await w(550);toque(ag);const t=document.getElementById('agt');if(t){t.textContent='lembrete ativo';t.className='tg2 ok'}}await w(1500);fora();if(!vivo())return;
-ir(9);await w(400);{const b=document.querySelector('.sc[data-sc="9"] img');if(b){mover(b);await w(500);toque(b)}}await w(1200);fora();if(!vivo())return;{const t=document.getElementById('agt');if(t){t.textContent='lembrar';t.className='tg2 am'}}
+ir(5);avisa('Consulta da Mica marcada: amanhã, 10h, na Univet.',2600);await w(3000);if(!vivo())return;
+ir(8);avisa('Hora do remédio da Mica: 8h.',2600);{const t=document.getElementById('agt');if(t){t.textContent='lembrete ativo';t.className='tg2 ok'}}await w(3000);if(!vivo())return;
+ir(9);avisa('O laudo do hemograma da Mica chegou.',2600);await w(3000);if(!vivo())return;{const t=document.getElementById('agt');if(t){t.textContent='lembrar';t.className='tg2 am'}}
 ir(6);await w(700);const r6=document.getElementById('rl6');if(r6)rola(r6.parentElement,560,4600);await w(2600);if(!vivo())return;BL.forEach(l=>l.classList.toggle('ativo',l.dataset.b==='7'));await w(3200);}}
 // começa sempre pela tela do app quando a seção aparece (CEO, 09/12/2026)
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)ir(1);else{ir(1);const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!manual){tok++;roda(tok)}}else tok++}),{threshold:.35});io.observe(fone)}})();
