@@ -135,7 +135,7 @@ footer{color:var(--m);font-size:12px;text-align:center;padding:50px 0 110px;line
 .fr>div{display:flex;align-items:center;justify-content:space-between;gap:6px}.fr b{font-size:12.5px}.fr small{color:#9FB0D6;font-size:10.5px}
 .fr>i{display:block;height:5px;border-radius:9px;background:rgba(255,255,255,.12);position:relative;overflow:hidden}.fr>i:after{content:"";position:absolute;inset:0;width:var(--p);background:linear-gradient(90deg,#22D3EE,#34D399);border-radius:9px}
 .fr.tap{transform:scale(.96)}.fr{transition:transform .15s}
-.ap.rl{overflow:hidden}.rli{transition:transform 4.6s ease-in-out}.rli.desce{transform:translateY(-170px)}.rli.desce2{transform:translateY(-560px)}
+.ap.rl{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}.ap.rl::-webkit-scrollbar{display:none}.demo img.cz{cursor:zoom-in}.demo .sc{pointer-events:none}.demo .sc.on{pointer-events:auto}#zoomApp{position:fixed;inset:0;z-index:9999;background:rgba(5,12,20,.92);display:flex;align-items:center;justify-content:center;padding:16px}#zoomApp img{max-width:100%;max-height:92vh;border-radius:14px}#zoomApp b{position:absolute;top:14px;right:18px;color:#fff;font-size:30px;cursor:pointer}.rli.desce{transform:translateY(-170px)}.rli.desce2{transform:translateY(-560px)}
 .fone img.cz{position:static;opacity:1;transform:none;width:100%;height:auto;border-radius:14px;display:block;margin:4px 0 6px}.fone img.cz.bk{height:auto;max-height:330px;object-fit:cover;object-position:50% 0}.fone img.cz2{height:250px;object-fit:cover;object-position:50% 30%}
 .notif{position:absolute;left:8px;right:8px;top:8px;z-index:6;display:flex;gap:8px;align-items:center;background:rgba(245,248,250,.96);color:#0E2230;border-radius:16px;padding:8px 10px;box-shadow:0 10px 24px rgba(0,0,0,.35);transform:translateY(-130%);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s}
 .notif.on{transform:none;opacity:1}.notif .ni{flex:none;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#22D3EE,#0E7C99);color:#fff;font:800 9px/26px Inter;text-align:center;font-style:normal}
@@ -471,5 +471,5 @@ h1,h2,h3{font-weight:800}
 <dialog id="dlg-ctr"><div class="dlg-t"><b>Modelo do contrato</b><span class="ctr-pl"><button type="button" data-p="Gold">Gold</button><button type="button" data-p="Platinum">Platinum</button><button type="button" data-p="Black">Black</button></span><button id="ctr-pdf" class="bt sec" type="button">⬇ PDF</button><button id="dlg-x" class="bt sec" type="button">Fechar</button></div><iframe id="ctr-frame" title="Contrato"></iframe></dialog>
 <a class="classica" href="classica.html">versão anterior da página</a>
 <script src="assets/js/contrato360.js?v=23"></script>
-<script src="assets/js/venda360.js?v=52"></script>
+<script src="assets/js/venda360.js?v=53"></script>
 <script src="assets/js/perto360.js?v=4" defer></script><script src="assets/js/canc360.js?v=1" defer></script><script src="assets/js/demo360.js?v=3" defer></script></body></html>
