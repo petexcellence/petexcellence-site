@@ -135,8 +135,11 @@ footer{color:var(--m);font-size:12px;text-align:center;padding:50px 0 110px;line
 .fr>div{display:flex;align-items:center;justify-content:space-between;gap:6px}.fr b{font-size:12.5px}.fr small{color:#9FB0D6;font-size:10.5px}
 .fr>i{display:block;height:5px;border-radius:9px;background:rgba(255,255,255,.12);position:relative;overflow:hidden}.fr>i:after{content:"";position:absolute;inset:0;width:var(--p);background:linear-gradient(90deg,#22D3EE,#34D399);border-radius:9px}
 .fr.tap{transform:scale(.96)}.fr{transition:transform .15s}
-.ap.rl{overflow:hidden}.rli{transition:transform 2.4s ease-in-out}.rli.desce{transform:translateY(-170px)}
-.fone img.cz{position:static;opacity:1;transform:none;width:100%;height:auto;border-radius:14px;display:block;margin:4px 0 6px}.fone img.cz2{height:250px;object-fit:cover;object-position:50% 30%}
+.ap.rl{overflow:hidden}.rli{transition:transform 2.2s ease-in-out}.rli.desce{transform:translateY(-170px)}.rli.desce2{transform:translateY(-560px)}
+.fone img.cz{position:static;opacity:1;transform:none;width:100%;height:auto;border-radius:14px;display:block;margin:4px 0 6px}.fone img.cz.bk{height:auto;max-height:330px;object-fit:cover;object-position:50% 0}.fone img.cz2{height:250px;object-fit:cover;object-position:50% 30%}
+.notif{position:absolute;left:8px;right:8px;top:8px;z-index:6;display:flex;gap:8px;align-items:center;background:rgba(245,248,250,.96);color:#0E2230;border-radius:16px;padding:8px 10px;box-shadow:0 10px 24px rgba(0,0,0,.35);transform:translateY(-130%);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s}
+.notif.on{transform:none;opacity:1}.notif .ni{flex:none;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#22D3EE,#0E7C99);color:#fff;font:800 9px/26px Inter;text-align:center;font-style:normal}
+.notif div{flex:1;min-width:0}.notif b{display:block;font-size:10.5px}.notif span{display:block;font-size:11px;line-height:1.3;color:#24414F}.notif small{font-size:9.5px;color:#6B8796;align-self:flex-start}
 .li2{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px;margin:7px 0}.li2>div{flex:1}.li2 b{font-size:13px}.li2 small{display:block;color:#9FB0D6;font-size:10.5px}.li2 .v{font-size:12px}
 .tg2{font:700 10px Inter;border-radius:99px;padding:3px 8px}.tg2.ok{background:rgba(52,211,153,.18);color:#34D399}.tg2.am{background:rgba(251,191,36,.18);color:#FBBF24}
 .btp{background:#7FD3E6;color:#062033;text-align:center;font:700 13px Inter;border-radius:12px;padding:11px;margin:4px 0 6px;transition:transform .15s}.btp.tap,.li2.tap,.cart2.tap{transform:scale(.96)}
@@ -337,18 +340,30 @@ h1,h2,h3{font-weight:800}
    <div class="fr"><div><b>Hemograma</b><small>1 de 4 usados</small></div><i style="--p:25%"></i></div>
    <div class="fr"><div><b>Internação com medicação</b><small>0 de 4 diárias</small></div><i style="--p:0%"></i></div>
    <div class="fr"><div><b>Limpeza de tártaro</b><small>liberada</small></div><i style="--p:0%"></i></div>
-   <div class="fr" id="frc"><div><b>Cirurgia da lista</b><span class="tg2 am">carência 03/2027</span></div></div>
+   <div class="fr"><div><b>Cirurgia da lista</b><span class="tg2 am">carência 03/2027</span></div></div>
    <div class="rosa">Você vê o que já usou e o que ainda tem no ano, <b>sempre atualizado</b>.</div></div></div>
  <div class="sc" data-sc="6"><div class="ap rl"><div class="rli" id="rl6">
    <div class="apt">Saúde em Dia · Dezembro</div>
    <img class="cz" src="assets/img/nova/app-sed-dez.jpg" alt="Campanha Saúde em Dia de dezembro">
    <div class="li2"><div><b>Dezembro Verde</b><small>Fogos e viagens: como proteger o seu pet</small></div></div>
-   <div class="rosa">Todo mês, uma campanha com <b>o que o especialista recomenda</b> e o que o plano cobre.</div></div></div></div>
- <div class="sc" data-sc="7"><div class="ap">
-   <div class="apt">Descobertas</div>
+   <div class="rosa">Todo mês, uma campanha com <b>o que o especialista recomenda</b> e o que o plano cobre.</div>
+   <div style="height:18px"></div><div class="apt">Descobertas</div>
    <img class="cz cz2" src="assets/img/nova/app-descob.jpg" alt="Descoberta do mês">
    <div class="li2"><div><b>Seu cão pode chorar de alegria quando você chega</b><small>Ciência do comportamento, com a fonte</small></div></div>
-   <div class="rosa">Curiosidades e estudos sobre o seu pet, <b>com fonte</b>.</div></div></div>
+   <div class="rosa">Curiosidades e estudos sobre o seu pet, <b>com fonte</b>.</div></div></div></div>
+ <div class="sc" data-sc="7"></div>
+ <div class="sc" data-sc="8"><div class="ap">
+   <div class="apt">Agenda da Mica</div>
+   <div class="li2" id="agr"><div><b>Remédio da receita</b><small>8h e 20h · por 7 dias</small></div><span class="tg2 am" id="agt">lembrar</span></div>
+   <div class="li2"><div><b>Vermífugo</b><small>sábado · 9h</small></div><span class="tg2 ok">lembrete ativo</span></div>
+   <div class="li2"><div><b>Vacina V10</b><small>em 12 dias · na clínica</small></div><span class="tg2 ok">lembrete ativo</span></div>
+   <div class="li2"><div><b>Banho</b><small>quinta · 15h</small></div><span class="tg2 ok">lembrete ativo</span></div>
+   <div class="rosa">Remédios, vacinas e compromissos: <b>o app lembra no horário certo</b>.</div></div></div>
+ <div class="sc" data-sc="9"><div class="ap">
+   <div class="apt">Book de fotos</div>
+   <img class="cz bk" src="assets/img/nova/app-book.jpg" alt="Exemplo de book de fotos do pet">
+   <div class="rosa">Foto do seu pet num cenário lindo, <b>pronta para postar</b>.</div></div></div>
+ <div class="notif" id="notif"><i class="ni">360</i><div><b id="nt1">Pet Excellence 360</b><span id="nt2"></span></div><small>agora</small></div>
  <div class="dedo" id="dedo"></div>
 </div>
  <div><ul class="bl">
@@ -357,10 +372,10 @@ h1,h2,h3{font-weight:800}
   <li data-b="2"><i>✓</i><span><b>Mensalidades e 2ª via</b> na hora, com Pix, boleto ou cartão.</span></li>
   <li data-b="5"><i>✓</i><span><b>Carências e franquia</b> do ano, sempre atualizadas.</span></li>
   <li><i>✓</i><span><b>Confirme o atendimento</b> e veja o que já usou.</span></li>
-  <li><i>✓</i><span><b>Agenda de remédios e vacinas</b>: o app lembra no horário certo.</span></li>
+  <li data-b="8"><i>✓</i><span><b>Notificação de vacina e de horário de remédio</b>: o app avisa no celular na hora certa.</span></li>
   <li data-b="6"><i>✓</i><span><b>Saúde em Dia</b>: a campanha do mês, com o que o especialista recomenda.</span></li>
   <li data-b="7"><i>✓</i><span><b>Descobertas</b>: ciência sobre o comportamento do seu pet, com fonte.</span></li>
-  <li><i>✓</i><span><b>Book de fotos do seu pet</b> pronto para postar, músicas e playlist.</span></li>
+  <li data-b="9"><i>✓</i><span><b>Book de fotos do seu pet</b> pronto para postar, músicas e playlist.</span></li>
   <li><i>✓</i><span><b>Diário de saúde</b> e <b>Meu pet sumiu</b>, para quando você mais precisa.</span></li>
   <li><i>✓</i><span><b>Recepção no WhatsApp</b> a um toque.</span></li></ul>
   <a class="bt" href="#simular" style="margin-top:18px">Quero o plano</a></div></div></section>
@@ -455,5 +470,5 @@ h1,h2,h3{font-weight:800}
 <dialog id="dlg-ctr"><div class="dlg-t"><b>Modelo do contrato</b><span class="ctr-pl"><button type="button" data-p="Gold">Gold</button><button type="button" data-p="Platinum">Platinum</button><button type="button" data-p="Black">Black</button></span><button id="ctr-pdf" class="bt sec" type="button">⬇ PDF</button><button id="dlg-x" class="bt sec" type="button">Fechar</button></div><iframe id="ctr-frame" title="Contrato"></iframe></dialog>
 <a class="classica" href="classica.html">versão anterior da página</a>
 <script src="assets/js/contrato360.js?v=23"></script>
-<script src="assets/js/venda360.js?v=44"></script>
+<script src="assets/js/venda360.js?v=47"></script>
 <script src="assets/js/perto360.js?v=4" defer></script><script src="assets/js/canc360.js?v=1" defer></script><script src="assets/js/demo360.js?v=3" defer></script></body></html>
