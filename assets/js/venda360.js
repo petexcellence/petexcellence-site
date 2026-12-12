@@ -57,8 +57,7 @@ const toque=el=>{D.classList.add('tap');el&&el.classList.add('tap');setTimeout((
 const fora=()=>{D.style.top='110%'};const NT=document.getElementById('notif');const avisa=(t,ms)=>{if(!NT)return;document.getElementById('nt2').textContent=t;NT.classList.add('on');setTimeout(()=>NT.classList.remove('on'),ms||2600)};const w=ms=>new Promise(r=>setTimeout(r,ms));
 setInterval(()=>{const c=document.getElementById('dcod');if(!c)return;c.classList.add('troca');setTimeout(()=>{const n=String(Math.floor(100000+Math.random()*899999));c.textContent=n.slice(0,3)+' '+n.slice(3);c.classList.remove('troca')},250)},2500);
 // sequência (CEO, 12/12/2026): início › carteirinha › exames › hemograma › mensalidades › carências › agenda de remédios (toque) › book de fotos › Saúde em Dia (rola) › Descobertas
-let tok=0;async function roda(t){const vivo=()=>t===tok;while(vivo()){ir(0);fora();await w(600);avisa('Vacina V10 da Mica em 12 dias. Toque para agendar.',2400);await w(1700);if(!vivo())return;const card={getBoundingClientRect:()=>{const f=fone.getBoundingClientRect();return{left:f.left+20,top:f.top+f.height*.31,width:f.width-40,height:60}},classList:{add(){},remove(){}}};mover(card);await w(550);toque(null);await w(280);if(!vivo())return;
-ir(1);fora();await w(3200);if(!vivo())return;
+let tok=0;async function roda(t){const vivo=()=>t===tok;while(vivo()){ir(1);fora();await w(500);avisa('Vacina V10 da Mica em 12 dias. Toque para agendar.',2600);await w(3000);if(!vivo())return;
 ir(3);await w(600);const eh=document.getElementById('exh');mover(eh);await w(550);toque(eh);await w(280);if(!vivo())return;
 ir(4);fora();await w(2800);if(!vivo())return;
 ir(2);await w(600);const bp=document.getElementById('btp');mover(bp);await w(550);toque(bp);await w(1000);fora();await w(500);if(!vivo())return;
@@ -67,7 +66,7 @@ ir(8);avisa('Hora do remédio da Mica: 8h.',2600);await w(1200);const ag=documen
 ir(9);await w(2800);if(!vivo())return;{const t=document.getElementById('agt');if(t){t.textContent='lembrar';t.className='tg2 am'}}
 ir(6);await w(900);const r6=document.getElementById('rl6');if(r6)r6.classList.add('desce');await w(2700);if(!vivo())return;if(r6)r6.classList.add('desce2');BL.forEach(l=>l.classList.toggle('ativo',l.dataset.b==='7'));await w(3600);}}
 // começa sempre pela tela do app quando a seção aparece (CEO, 09/12/2026)
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)ir(0);else{ir(0);const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){tok++;roda(tok)}else tok++}),{threshold:.35});io.observe(fone)}})();
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)ir(1);else{ir(1);const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){tok++;roda(tok)}else tok++}),{threshold:.35});io.observe(fone)}})();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 // ---- venda de verdade (mesmo sistema da página anterior) ----
