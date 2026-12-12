@@ -51,16 +51,20 @@ window.addEventListener('demo-fim',()=>{if(vis)setTimeout(conta,150)});})();
 
 const SL=[...document.querySelectorAll(".topo .fundo")],HT=[...document.querySelectorAll("#h1t .h1f")];let sk=0;const tsl=()=>{const v=SL[sk].querySelector("video");if(v){try{v.currentTime=0;v.play().catch(()=>{})}catch(e){}}setTimeout(()=>{SL[sk].classList.remove("on");HT[sk]&&HT[sk].classList.remove("on");sk=(sk+1)%SL.length;SL[sk].classList.add("on");HT[sk]&&HT[sk].classList.add("on");tsl()},+(SL[sk].dataset.t||4000))};tsl();
 (function(){const SC=[...document.querySelectorAll('.demo .sc')],D=document.getElementById('dedo'),fone=document.querySelector('.demo'),BL=[...document.querySelectorAll('.bl li[data-b]')];
-const ir=n=>{SC.forEach((x,i)=>x.classList.toggle('on',i===n));BL.forEach(l=>l.classList.toggle('ativo',+l.dataset.b===({1:1,2:2,3:3,4:3})[n]))};
+const ir=n=>{SC.forEach((x,i)=>x.classList.toggle('on',i===n));BL.forEach(l=>l.classList.toggle('ativo',+l.dataset.b===({1:1,2:2,3:3,4:3,5:5,6:6,7:7})[n]));const r6=document.getElementById('rl6');if(r6&&n!==6)r6.classList.remove('desce')};
 const mover=(el,dx,dy)=>{const r=el.getBoundingClientRect(),f=fone.getBoundingClientRect();D.style.left=(r.left-f.left+(dx||r.width/2)-19)+'px';D.style.top=(r.top-f.top+(dy||r.height/2)-19)+'px'};
-const toque=el=>{D.classList.add('tap');el&&el.classList.add('tap');setTimeout(()=>{D.classList.remove('tap');el&&el.classList.remove('tap')},260)};
+const toque=el=>{D.classList.add('tap');el&&el.classList.add('tap');setTimeout(()=>{D.classList.remove('tap');el&&el.classList.remove('tap')},220)};
 const fora=()=>{D.style.top='110%'};const w=ms=>new Promise(r=>setTimeout(r,ms));
-setInterval(()=>{const c=document.getElementById('dcod');if(!c)return;c.classList.add('troca');setTimeout(()=>{const n=String(Math.floor(100000+Math.random()*899999));c.textContent=n.slice(0,3)+' '+n.slice(3);c.classList.remove('troca')},250)},3000);
-let tok=0;async function roda(t){const vivo=()=>t===tok;while(vivo()){ir(0);fora();await w(3000);if(!vivo())return;const card={getBoundingClientRect:()=>{const f=fone.getBoundingClientRect();return{left:f.left+20,top:f.top+f.height*.31,width:f.width-40,height:60}},classList:{add(){},remove(){}}};mover(card);await w(800);toque(null);await w(400);if(!vivo())return;
-ir(1);fora();await w(5200);if(!vivo())return;
-ir(3);await w(900);const eh=document.getElementById('exh');mover(eh);await w(800);toque(eh);await w(400);if(!vivo())return;
-ir(4);fora();await w(4200);if(!vivo())return;
-ir(2);await w(900);const bp=document.getElementById('btp');mover(bp);await w(800);toque(bp);await w(1600);fora();await w(1200);}}
+setInterval(()=>{const c=document.getElementById('dcod');if(!c)return;c.classList.add('troca');setTimeout(()=>{const n=String(Math.floor(100000+Math.random()*899999));c.textContent=n.slice(0,3)+' '+n.slice(3);c.classList.remove('troca')},250)},2500);
+// sequência mais rápida (CEO, 12/12/2026): início › carteirinha › exames › hemograma › mensalidades › carências › Saúde em Dia (rola) › Descobertas
+let tok=0;async function roda(t){const vivo=()=>t===tok;while(vivo()){ir(0);fora();await w(1900);if(!vivo())return;const card={getBoundingClientRect:()=>{const f=fone.getBoundingClientRect();return{left:f.left+20,top:f.top+f.height*.31,width:f.width-40,height:60}},classList:{add(){},remove(){}}};mover(card);await w(550);toque(null);await w(280);if(!vivo())return;
+ir(1);fora();await w(3200);if(!vivo())return;
+ir(3);await w(600);const eh=document.getElementById('exh');mover(eh);await w(550);toque(eh);await w(280);if(!vivo())return;
+ir(4);fora();await w(2800);if(!vivo())return;
+ir(2);await w(600);const bp=document.getElementById('btp');mover(bp);await w(550);toque(bp);await w(1000);fora();await w(500);if(!vivo())return;
+ir(5);await w(700);const fc=document.getElementById('frc');if(fc){mover(fc);await w(550);toque(fc)}await w(1700);fora();if(!vivo())return;
+ir(6);await w(900);const r6=document.getElementById('rl6');if(r6)r6.classList.add('desce');await w(3000);if(!vivo())return;
+ir(7);await w(3000);}}
 // começa sempre pela tela do app quando a seção aparece (CEO, 09/12/2026)
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)ir(0);else{ir(0);const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){tok++;roda(tok)}else tok++}),{threshold:.35});io.observe(fone)}})();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('.rv').forEach(el=>io.observe(el));
