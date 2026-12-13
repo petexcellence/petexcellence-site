@@ -23,7 +23,7 @@ function reduz(file,max){return new Promise((ok,no)=>{const i=new Image(),u=URL.
  $(inp).onchange=async e=>{const f=e.target.files[0];if(!f)return;try{fotos[k]=await reduz(f,1400);$(pv).src=fotos[k];$(pv).classList.remove('oculto');$(bt).textContent='Trocar foto'}catch(x){msg('#cMsg','Não deu para ler esta foto. Tente outra.')}}});
 
 // cadastro
-$('#btCad').onclick=async()=>{const d={nome:$('#cNome').value.trim(),cpf:$('#cCpf').value,nascimento:$('#cNasc').value,email:$('#cEmail').value.trim(),celular:$('#cCel').value,tipo:$('#cTipo').value,cnpj:$('#cCnpj').value,doc:fotos.doc,selfie:fotos.selfie,aceite:$('#cAceite').checked,indicado_por:IND,versao:'termo-afiliado-2026.12'};
+$('#btCad').onclick=async()=>{const d={nome:$('#cNome').value.trim(),cpf:$('#cCpf').value,nascimento:$('#cNasc').value,email:$('#cEmail').value.trim(),celular:$('#cCel').value,tipo:$('#cTipo').value,cnpj:$('#cCnpj').value,doc:fotos.doc,selfie:fotos.selfie,aceite:$('#cAceite').checked,indicado_por:IND,versao:'termo-afiliado-2026.12b'};
  if(d.nascimento){const n=new Date(d.nascimento+'T12:00:00'),l=new Date();l.setFullYear(l.getFullYear()-18);if(n>l)return msg('#cMsg','O programa de afiliados é só para maiores de 18 anos.')}
  if(!d.aceite)return msg('#cMsg','Para continuar, leia e aceite o termo do afiliado.');
  $('#btCad').disabled=true;$('#btCad').textContent='Enviando…';
@@ -46,9 +46,9 @@ $('#btEnt').onclick=async()=>{const email=$('#eEmail').value.trim();if(!email)re
 
 // ganho estimado por venda (adesão = 1 mensalidade; líquido ≈ menos taxa do cartão e imposto da Pet; 60%)
 const MEDIA={Gold:69.90,Platinum:89.90,Black:289.90},FAT=.90;
-const ganho=n=>{const pl=n*MEDIA.Platinum*FAT*.6;return brl(pl)+' (Platinum)'};
+let PCT=.6;const ganho=n=>{const pl=n*MEDIA.Platinum*FAT*PCT;return brl(pl)+' (Platinum)'};
 
-const DADOS_DEMO={ok:true,nome:'Mica Teste',codigo:'AFMICA1',tipo:'pf',meta:5,conferido:false,mes_vendas:2,rede:1,regras:{ligado:true,n1:10,n2:5},
+const DADOS_DEMO={ok:true,nome:'Mica Teste',codigo:'AFMICA1',tipo:'pf',meta:5,conferido:false,mes_vendas:2,rede:1,regras:{ligado:true,n1:10,n2:5,n3:3},
  vendas:[{numero:'PE-2026-0101',pet:'Thor',cliente:'Ana',plano:'Platinum',status:'Ativo',data:'2026-12-03',com:{situacao:'aguardando'}},{numero:'PE-2026-0094',pet:'Luna',cliente:'Carla',plano:'Gold',status:'Ativo',data:'2026-11-18',com:{situacao:'liberada',bruto:37.74,inss:4.15,irrf:0,liquido:33.59,id:'x',rpa:true}}],
  bonus:[{nivel:1,numero:'PE-2026-0099',plano:'Black',situacao:'aguardando',liquido:null}]};
 
@@ -75,6 +75,9 @@ async function abrir(){const d=DEMO?DADOS_DEMO:await api({acao:'painel',sessao:S
  $('#shCp').onclick=()=>copia(link,'Link copiado.');$('#shTx').onclick=()=>copia(texto,'Texto copiado.');
  $('#shBx').onclick=()=>{baixar('#cvFeed','post-pet-excellence.jpg');setTimeout(()=>baixar('#cvStory','story-pet-excellence.jpg'),400)};
  // meta
+ const CAT=[['Bronze',0,60],['Prata',5,65],['Ouro',15,70]];const nv=(d.vendas||[]).filter(v=>v.com&&['liberada','agendada','paga'].includes(v.com.situacao)).length;
+ const ci=CAT.filter(c=>nv>=c[1]).length-1,ca=CAT[ci],px=CAT[ci+1];PCT=ca[2]/100;
+ $('#aCat').innerHTML='Sua categoria: <b>'+ca[0]+' · '+ca[2]+'%</b> da adesão líquida'+(px?' · faltam '+(px[1]-nv)+' venda(s) para '+px[0]+' ('+px[2]+'%)':' · categoria máxima');
  const sel=$('#aMeta');sel.innerHTML=[1,2,3,5,8,10,15,20,30].map(n=>'<option '+(n===d.meta?'selected':'')+'>'+n+'</option>').join('');
  const pinta=()=>{const m=+sel.value,f=d.mes_vendas||0;$('#aGanho').textContent=ganho(m);$('#aBarra').style.width=Math.min(100,f/m*100)+'%';$('#aProg').textContent=f+' de '+m+' planos este mês'+(f>=m?' · meta batida!':' · faltam '+(m-f))};
  sel.onchange=()=>{pinta();if(!DEMO)api({acao:'meta',sessao:SESS,meta:+sel.value})};pinta();
