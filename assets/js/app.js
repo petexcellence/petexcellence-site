@@ -53,7 +53,7 @@ function message(){
    'Plano: '+c.plano+(v?' ('+brl(v)+'/mês)':'')+'\n'+
    'Pet: '+(c.pet||'-')+' · '+c.especie+' · '+(c.raca||'raça não informada')+' · '+c.anos+' anos · '+c.kg+' kg\n'+
    (c.sexo?'Sexo: '+c.sexo+'\n':'')+(c.nasc?'Nascimento: '+c.nasc.split('-').reverse().join('/')+(state.nascEst?' (estimado pelo tutor; idade a confirmar pelo veterinário)':'')+'\n':'')+(c.email?'E-mail: '+c.email+'\n':'')+'Adesão: '+c.pag+'\n'+(c.saude?'Saúde: '+c.saude+'\n':'')+'Tutor: '+(c.tutor||'-')+' · '+(c.tel||'')+'\n'+
-   (/Pix/.test(c.pag)&&/Platinum|Black/.test(c.plano)?'Simulação em '+new Date().toLocaleDateString('pt-BR')+': pagando a adesão por Pix hoje, exames de sangue sem carência.\n':'')+(c.aceite?'Aceite: Li e concordo com o contrato v'+CV_VERSAO+' em '+c.aceite+'.\n':'')+'Cadastro (não apagar): '+code;
+   (new Date().toISOString().slice(0,10)<='2027-02-28'?'Campanha de verão: adesão até 28/02/2027, todos os exames do plano sem carência.\n':'')+(c.aceite?'Aceite: Li e concordo com o contrato v'+CV_VERSAO+' em '+c.aceite+'.\n':'')+'Cadastro (não apagar): '+code;
 }
 $('spDog').addEventListener('click',()=>{state.sp='Cão';fillRacas();$('spDog').setAttribute('aria-pressed','true');$('spCat').setAttribute('aria-pressed','false');render()});
 $('spCat').addEventListener('click',()=>{state.sp='Gato';fillRacas();$('spCat').setAttribute('aria-pressed','true');$('spDog').setAttribute('aria-pressed','false');render()});
@@ -323,7 +323,7 @@ function argumentos(n,p){const v=price(state.pick);return [
  ['“E se eu precisar de madrugada?”','A Univet é 24 horas, todos os dias, com equipe especializada. '+AP()+' '+p+' é atendid'+aP()+' por quem já conhece a história d'+(aP()==='a'?'ela':'ele')+'.'],
  ['“Vai ter burocracia?”','Não tem operadora no meio: os procedimentos do plano já estão autorizados. Você chega e '+aP()+' '+p+' é atendid'+aP()+'.'],
  ['“E se '+(aP()==='a'?'ela':'ele')+' já tiver alguma doença?”','Aceitamos pets com doenças e comorbidades, sem carência extra. Se você não souber, o veterinário avalia '+aP()+' '+p+' na primeira consulta.'],
- ['“E as carências?”','Consultas em horário comercial e vacinas valem desde a ativação.'+(/Platinum|Black/.test(state.pick)?' Pagando a adesão por Pix hoje, os exames de sangue também ficam sem carência.':'')],
+ ['“E as carências?”','Consultas em horário comercial e vacinas valem desde a ativação.'+(new Date().toISOString().slice(0,10)<='2027-02-28'?' E, na campanha de verão (adesão até 28/02/2027), todos os exames do plano também ficam sem carência.':'')],
  ['“E se eu mudar de ideia?”','O cancelamento é pelo WhatsApp ou e-mail, com 30 dias de aviso, como está no contrato que você leu.']]}
 function obrigado(via){const c=campos(),n=primeiro(c.tutor)||'tutor',p=c.pet||'seu pet',v=price(state.pick),box=$('obrigado'),link=ASAAS_LINK[state.pick];
  const pix=/Pix/.test(c.pag),cart=/cartão/.test(c.pag);
