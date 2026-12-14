@@ -45,7 +45,7 @@ $('#btEnt').onclick=async()=>{const email=$('#eEmail').value.trim();if(!email)re
  abrir()};
 
 // ganho estimado por venda (adesão = 1 mensalidade; líquido ≈ menos taxa do cartão e imposto da Pet; 60%)
-const MEDIA={Gold:69.90,Platinum:89.90,Black:289.90},FAT=.90;
+const MEDIA={Blue:69.90,Gold:89.00,Platinum:109.90,Black:289.90},FAT=.90;
 let PCT=.6;const ganho=n=>{const pl=n*MEDIA.Platinum*FAT*PCT;return brl(pl)+' (Platinum)'};
 
 const DADOS_DEMO={ok:true,nome:'Mica Teste',codigo:'AFMICA1',tipo:'pf',meta:5,conferido:false,mes_vendas:2,rede:1,regras:{ligado:true,n1:10,n2:5,n3:3},
