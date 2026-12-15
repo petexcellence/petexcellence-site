@@ -139,7 +139,7 @@ document.querySelectorAll('.pl2[data-plano]').forEach(c=>c.addEventListener('cli
 $('cb-x').addEventListener('click',()=>fechaDlg('dlg-cob'));
 document.querySelectorAll('#bt-contrato,.lk-contrato').forEach(a=>a.addEventListener('click',abreContrato));
 $('dlg-x').addEventListener('click',()=>{try{$('dlg-ctr').close()}catch(_){$('dlg-ctr').removeAttribute('open')}});
-async function post(o){try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)});return await r.json()}catch(_){return {erro:'Sem conexão. Tente de novo ou fale com a gente no WhatsApp (27) 99224-2932.'}}}
+async function post(o){try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)});return await r.json()}catch(_){return {erro:'Sem conexão. Tente de novo ou fale com a gente no WhatsApp (27) 98158-4468.'}}}
 function erro(id,t){const e=$(id);if(!t){e.classList.add('oculto');return}e.textContent=t;e.classList.remove('oculto')}
 ['f-cpf','f-tel','f-cep'].forEach(id=>$(id).addEventListener('input',e=>{let v=dig(e.target.value);if(id==='f-cpf')v=v.slice(0,11).replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');if(id==='f-tel')v=v.slice(0,11).replace(/^(\d{2})(\d)/,'($1) $2').replace(/(\d{5})(\d{1,4})$/,'$1-$2');if(id==='f-cep')v=v.slice(0,8).replace(/(\d{5})(\d)/,'$1-$2');e.target.value=v}));
 $('form-dados').addEventListener('submit',async ev=>{ev.preventDefault();const c=dados(aceiteAgora()),f=[];
