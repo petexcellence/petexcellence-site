@@ -8,8 +8,8 @@ const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const msg=(el,t,ok)=>{$(el).innerHTML=t?'<div class="msg '+(ok?'o':'e')+'">'+esc(t)+'</div>':''};
 async function api(b){try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});return await r.json()}catch(e){return{erro:'Sem conexão. Tente de novo.'}}}
 let SESS=null;try{SESS=localStorage.getItem('pe-afil')||sessionStorage.getItem('pe-afil')}catch(e){}
-const IND=(Q.get('a')||'').replace(/[^A-Za-z0-9]/g,'').toUpperCase();
-if(IND){$('#indPor').textContent='Você foi convidado por um afiliado ('+IND+').';$('#indPor').classList.remove('oculto')}
+const IND=(Q.get('a')||'').replace(/[^A-Za-z0-9]/g,'').toUpperCase(),VAGA=Math.min(3,Math.max(0,parseInt(Q.get('vaga'),10)||0));
+if(IND){$('#indPor').textContent='Você foi convidado por um afiliado ('+IND+')'+(VAGA?', para a '+VAGA+'ª vaga da rede dele':'')+'.';$('#indPor').classList.remove('oculto')}
 
 // abas
 const aba=c=>{$('#fCad').classList.toggle('oculto',!c);$('#fEnt').classList.toggle('oculto',c);$('#abCad').className=c?'':'sec';$('#abEnt').className=c?'sec':''};
@@ -23,7 +23,7 @@ function reduz(file,max){return new Promise((ok,no)=>{const i=new Image(),u=URL.
  $(inp).onchange=async e=>{const f=e.target.files[0];if(!f)return;try{fotos[k]=await reduz(f,1400);$(pv).src=fotos[k];$(pv).classList.remove('oculto');$(bt).textContent='Trocar foto'}catch(x){msg('#cMsg','Não deu para ler esta foto. Tente outra.')}}});
 
 // cadastro
-$('#btCad').onclick=async()=>{const d={nome:$('#cNome').value.trim(),cpf:$('#cCpf').value,nascimento:$('#cNasc').value,email:$('#cEmail').value.trim(),celular:$('#cCel').value,tipo:$('#cTipo').value,cnpj:$('#cCnpj').value,doc:fotos.doc,selfie:fotos.selfie,aceite:$('#cAceite').checked,indicado_por:IND,versao:'termo-afiliado-2026.12b'};
+$('#btCad').onclick=async()=>{const d={nome:$('#cNome').value.trim(),cpf:$('#cCpf').value,nascimento:$('#cNasc').value,email:$('#cEmail').value.trim(),celular:$('#cCel').value,tipo:$('#cTipo').value,cnpj:$('#cCnpj').value,doc:fotos.doc,selfie:fotos.selfie,aceite:$('#cAceite').checked,indicado_por:IND,vaga:VAGA||null,versao:'termo-afiliado-2026.12c'};
  if(d.nascimento){const n=new Date(d.nascimento+'T12:00:00'),l=new Date();l.setFullYear(l.getFullYear()-18);if(n>l)return msg('#cMsg','O programa de afiliados é só para maiores de 18 anos.')}
  if(!d.aceite)return msg('#cMsg','Para continuar, leia e aceite o termo do afiliado.');
  $('#btCad').disabled=true;$('#btCad').textContent='Enviando…';
@@ -95,7 +95,10 @@ async function abrir(){const d=DEMO?DADOS_DEMO:await api({acao:'painel',sessao:S
  if(R.ligado){$('#aRede').classList.remove('oculto');const conv=SITE+'afiliado.html?a='+d.codigo;$('#aConv').textContent=conv;
   const tconv='Estou indicando o plano de saúde pet Pet Excellence 360 e ganhando a cada venda. Entrar é grátis: '+conv;
   $('#cvWa').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(tconv),'_blank');$('#cvCp').onclick=()=>copia(tconv,'Convite copiado.');
-  $('#aRedeN').textContent=(d.rede||0)+' pessoa(s) no seu time de vendas.';
+  $('#aRedeN').textContent='';
+   const PV=[0,R.n1||10,R.n2||7,R.n3||5],VG=d.vagas||[1,2,3].map(v=>({vaga:v,nome:null}));
+   const box=$('#aVagas');if(box){box.innerHTML=VG.map(x=>'<div class="vg'+(x.nome?' ok':'')+'"><b>'+x.vaga+'ª vaga · '+PV[x.vaga]+'%</b><span>'+(x.nome?x.nome+' · cadastro concluído':'livre')+'</span>'+(x.nome?'':'<button data-vg="'+x.vaga+'">Convidar para esta vaga</button>')+'</div>').join('');
+    box.querySelectorAll('[data-vg]').forEach(b=>b.onclick=()=>{const v=b.dataset.vg,l=SITE+'afiliado.html?a='+d.codigo+'&vaga='+v,t='Quero você na minha equipe de vendas do plano de saúde pet Pet Excellence 360. Entrar é grátis, é só fazer o cadastro: '+l;if(navigator.share)navigator.share({text:t}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')})}
   const B=d.bonus||[];$('#aBonus').innerHTML=B.length?'<table><tr><th>Venda do seu time</th><th>Situação</th><th>Você recebe</th></tr>'+B.map(k=>{const s=SIT[k.situacao]||['aguardando','am'];return '<tr><td>'+esc(k.plano)+' · nível '+k.nivel+'</td><td><span class="tag '+s[1]+'">'+s[0]+'</span></td><td>'+(k.liquido!=null?brl(k.liquido):'—')+'</td></tr>'}).join('')+'</table>':''}
  $('#btSair').onclick=async()=>{if(!DEMO)await api({acao:'sair',sessao:SESS});try{localStorage.removeItem('pe-afil');sessionStorage.removeItem('pe-afil')}catch(e){}location.href='afiliado.html'};
 }
