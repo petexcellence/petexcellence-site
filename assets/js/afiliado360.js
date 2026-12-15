@@ -14,6 +14,9 @@ if(IND){$('#indPor').textContent='Você foi convidado por um afiliado ('+IND+')'
 // abas
 const aba=c=>{$('#fCad').classList.toggle('oculto',!c);$('#fEnt').classList.toggle('oculto',c);$('#abCad').className=c?'':'sec';$('#abEnt').className=c?'sec':''};
 $('#abCad').onclick=()=>aba(true);$('#abEnt').onclick=()=>aba(false);
+// convite do 360 (CEO, 14/12/2026): nome e e-mail do login chegam cifrados no #c= (nada legível no link)
+(async()=>{const m=/[#&]c=([A-Za-z0-9_-]+)/.exec(location.hash);if(!m)return;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+ const r=await api({acao:'prefill',t:m[1]});if(r&&r.ok){if(r.nome&&!$('#cNome').value)$('#cNome').value=r.nome;if(r.email&&!$('#cEmail').value)$('#cEmail').value=r.email;aba(true)}})();
 $('#cTipo').onchange=()=>{const m=$('#cTipo').value==='mei';$('#bCnpj').classList.toggle('oculto',!m);$('#chTxt').textContent=m?'CNPJ':'CPF'};
 
 // fotos: reduz no próprio celular antes de enviar (documento e selfie)
