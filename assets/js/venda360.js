@@ -198,7 +198,7 @@ $('lk-asaas').addEventListener('click',e=>{e.preventDefault();$('asaas-txt').cla
 document.querySelectorAll('#clinica .galeria>div').forEach(g=>{g.style.cursor='pointer';g.title='Conheça a Univet Vitória';g.addEventListener('click',()=>window.open('https://www.univetvitoria.com.br/','_blank','noopener'))});
 
 // nome de quem enviou o link (colaborador logado no 360) – CEO 09/12/2026
-function mostraEnvio(nome){if(!nome)return;const h='💚 <b>'+cvEsc(nome)+'</b>, da equipe Univet Vitória, convida você para fazer parte da família Pet Excellence';['env-h','env-f'].forEach(id=>{$(id).innerHTML=h;$(id).classList.remove('oculto')})}
+function mostraEnvio(nome){if(!nome)return;const n=cvEsc(nome),h='<span class="ev-av">'+n.charAt(0)+'</span><span><span class="ev-k">Convite especial</span><span class="ev-n">'+n+'</span><span class="ev-s">da equipe Univet Vitória, convida você para a família <b>Pet Excellence</b></span></span>';['env-h','env-f'].forEach(id=>{$(id).innerHTML=h;$(id).classList.remove('oculto')})}
 (function(){const q=new URLSearchParams(location.search);if(q.get('c'))return;const v=(q.get('v')||'').trim();if(/^[A-Za-zÀ-ú]{3,20}$/.test(v))mostraEnvio(v.charAt(0).toUpperCase()+v.slice(1).toLowerCase())})();
 document.querySelectorAll('.eco-t button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.eco-t button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.eco-c').forEach(c=>c.classList.toggle('oculto',c.dataset.i!==b.dataset.i))}));
 
