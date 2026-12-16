@@ -146,7 +146,7 @@ async function post(o){try{const r=await fetch(API,{method:'POST',headers:{'Cont
 function erro(id,t){const e=$(id);if(!t){e.classList.add('oculto');return}e.textContent=t;e.classList.remove('oculto')}
 ['f-cpf','f-tel','f-cep'].forEach(id=>$(id).addEventListener('input',e=>{let v=dig(e.target.value);if(id==='f-cpf')v=v.slice(0,11).replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');if(id==='f-tel')v=v.slice(0,11).replace(/^(\d{2})(\d)/,'($1) $2').replace(/(\d{5})(\d{1,4})$/,'$1-$2');if(id==='f-cep')v=v.slice(0,8).replace(/(\d{5})(\d)/,'$1-$2');e.target.value=v}));
 $('form-dados').addEventListener('submit',async ev=>{ev.preventDefault();const c=dados(aceiteAgora()),f=[];
- if(c.tutor.split(/\s+/).length<2)f.push('nome completo');if(dig(c.cpf).length!==11&&!(CLI.c&&c.cpf===CLI.cpf))f.push('CPF');if(!c.nasc)f.push('data de nascimento do pet');if(dig(c.tel).length<10)f.push('WhatsApp com DDD');if(!/^\S+@\S+\.\S+$/.test(c.email))f.push('e-mail');if(!c.pet)f.push('nome do pet');if(!$('f-sexo').value)f.push('sexo do pet');if(!c.end)f.push('endereço (digite o CEP)');if(!$('f-aceite').checked)f.push('“Li e concordo”');
+ if(c.tutor.split(/\s+/).length<2)f.push('nome completo');if(dig(c.cpf).length!==11&&!(CLI.c&&c.cpf===CLI.cpf))f.push('CPF');if(!c.nasc)f.push('data de nascimento do pet');if(dig(c.tel).length<10&&!(CLI.c&&c.tel===CLI['m_f-tel']))f.push('WhatsApp com DDD');if(!/^\S+@\S+\.\S+$/.test(c.email))f.push('e-mail');if(!c.pet)f.push('nome do pet');if(!$('f-sexo').value)f.push('sexo do pet');if(!c.end)f.push('endereço (digite o CEP)');if(!$('f-aceite').checked)f.push('“Li e concordo”');
  if(!S.plano||!preco(S.plano))f.push('simulação do plano');
  if(f.length){erro('erro1','Falta: '+f.join(', ')+'.');return}erro('erro1','');
  const b=$('bt-assinar');b.disabled=true;b.textContent='Enviando…';const r=await post({acao:'iniciar',dados:Object.assign(c,{aceite:aceiteAgora()})});b.disabled=false;b.textContent='Receber código e assinar';
@@ -194,7 +194,7 @@ $('lk-asaas').addEventListener('click',e=>{e.preventDefault();$('asaas-txt').cla
 // link pessoal enviado pelo 360 (?c=): cadastro já preenchido
 async function preencheC(c){const r=await post({acao:'cliente',c});if(!r.ok){return false}
  if(r.previa){const b=document.createElement('div');b.textContent='Prévia da direção: o código e o contrato vão para '+(r.previaEmail||'o seu e-mail')+', valor simbólico, sem cobrança. O cliente não recebe nada.';b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:9999;background:#FBBF24;color:#1a1200;font:600 13px Inter,system-ui,sans-serif;padding:8px 12px;text-align:center';document.body.appendChild(b)}
- CLI.c=c;CLI.cpf=r.cpf;mostraEnvio(r.vendedor||(()=>{const v=new URLSearchParams(location.search).get('v')||'';return /^[A-Za-z]{3,20}$/.test(v)?v.charAt(0)+v.slice(1).toLowerCase():''})());const put=(id,v)=>{if(v&&!$(id).value){$(id).value=v;$(id).dispatchEvent(new Event('input',{bubbles:true}))}};
+ CLI.c=c;CLI.cpf=r.cpf;mostraEnvio(r.vendedor||(()=>{const v=new URLSearchParams(location.search).get('v')||'';return /^[A-Za-z]{3,20}$/.test(v)?v.charAt(0)+v.slice(1).toLowerCase():''})());const put=(id,v)=>{if(!v)return;if(String(v).includes('•')){$(id).value=v;CLI['m_'+id]=v;$(id).addEventListener('focus',function(){if(this.value===CLI['m_'+id]){this.value='';CLI['m_'+id]='#'}},{once:true});return}if(!$(id).value){$(id).value=v;$(id).dispatchEvent(new Event('input',{bubbles:true}))}};
  put('f-nome',r.nome);put('f-email',r.email);put('f-tel',r.tel);if(r.cpf){$('f-cpf').value=r.cpf;$('f-cpf').addEventListener('focus',function(){if(this.value===CLI.cpf){this.value='';CLI.cpf='#'}},{once:true})}
  if(r.cep){$('f-cep').value=r.cep.replace(/(\d{5})(\d)/,'$1-$2');cepUlt=r.cep}if(r.end){$('f-end').value=r.end}else buscaCep();
  if(r.plano&&P[r.plano])S.plano=r.plano;
@@ -210,20 +210,14 @@ async function preencheC(c){const r=await post({acao:'cliente',c});if(!r.ok){ret
  if(!(S.esp&&S.faixa!==null&&S.porte)){mostra('compra')}
  if(!r.proprio)setTimeout(()=>{const alvo=S.esp&&S.faixa!==null&&S.porte?'resultado':'simular';document.getElementById(alvo).scrollIntoView({behavior:'smooth',block:'start'})},400);return true}
 (function(){const c=new URLSearchParams(location.search).get('c');if(c)preencheC(c)})();
-// Cliente que já é do 360 (CEO, 16/12/2026): digitou o CPF → código no e-mail do cadastro → a página se preenche sozinha.
-// Nada do cadastro aparece antes do código (protege os dados de quem só sabe o CPF de outra pessoa).
-(function(){const f=$('f-cpf');if(!f)return;let ult='',tk=null;const box=document.createElement('div');box.id='cpf360';box.className='oculto';box.style.cssText='margin:8px 0 4px;padding:12px 14px;border-radius:12px;background:rgba(127,211,230,.12);border:1px solid rgba(127,211,230,.45);font-size:14px;line-height:1.45';(f.closest('.g2')||f.parentElement).after(box);
+// Cliente que já é do 360 (CEO, 16/12/2026 19h18: "sem código"): digitou o CPF → a página se preenche sozinha.
+// E-mail e telefone aparecem parcialmente escondidos; o código de assinatura vai para o e-mail do cadastro.
+(function(){const f=$('f-cpf');if(!f)return;let ult='';const box=document.createElement('div');box.id='cpf360';box.className='oculto';box.style.cssText='margin:8px 0 4px;padding:12px 14px;border-radius:12px;background:rgba(127,211,230,.12);border:1px solid rgba(127,211,230,.45);font-size:14px;line-height:1.45';(f.closest('.g2')||f.parentElement).after(box);
  const cpfOk=c=>{if(c.length!==11||/^(\d)\1+$/.test(c))return false;const dv=k=>{let s=0;for(let i=0;i<k;i++)s+=+c[i]*(k+1-i);const r=(s*10)%11;return r===10?0:r};return dv(9)===+c[9]&&dv(10)===+c[10]};
- const fecha=()=>{box.classList.add('oculto');box.innerHTML=''};
- f.addEventListener('input',async()=>{const c=dig(f.value);if(CLI.c||c.length!==11||c===ult||!cpfOk(c)){if(c.length<11)fecha();return}ult=c;
-  const r=await post({acao:'cpf_360',cpf:c});if(!r||!r.achou){fecha();return}
-  const desc=r.planos_ativos>0&&r.planos_ativos<4?'<div style="margin-top:6px">Você já tem plano com a gente: este pet tem <b>5% de desconto</b> na mensalidade.</div>':'';
-  if(r.sem_email){box.innerHTML='<b>Você já é cliente da Univet.</b> Ao assinar, ligamos este plano ao seu cadastro.'+desc;box.classList.remove('oculto');return}
-  tk=r.t;box.innerHTML='<b>Você já é cliente da Univet!</b> Para trazer os seus dados (endereço, pets e contatos), digite o código que enviamos para '+cvEsc(r.email||'o seu e-mail')+':'+desc+'<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><input id="cpf360c" inputmode="numeric" maxlength="6" placeholder="6 números" style="flex:1;min-width:120px;padding:10px;border-radius:10px;border:1px solid #9cc;font:600 16px Inter,sans-serif;letter-spacing:3px"><button type="button" class="bt" id="cpf360b" style="padding:10px 16px">Usar meus dados</button></div><a href="#" id="cpf360n" style="display:inline-block;margin-top:8px;font-size:13px;color:inherit;opacity:.8">Prefiro digitar</a><div id="cpf360e" style="color:#F87171;font-size:13px;margin-top:4px"></div>';box.classList.remove('oculto');
-  $('cpf360n').onclick=e=>{e.preventDefault();fecha()};
-  $('cpf360b').onclick=async()=>{const cod=dig($('cpf360c').value);if(cod.length!==6){$('cpf360e').textContent='Digite os 6 números.';return}$('cpf360b').disabled=true;
-   const x=await post({acao:'cpf_360_ok',t:tk,codigo:cod,pl:S.plano||''});$('cpf360b').disabled=false;if(!x.ok){$('cpf360e').textContent=x.erro||'Não deu certo. Tente de novo.';return}
-   fecha();await preencheC(x.c);CLI.c=x.c;try{$('pre-ok').scrollIntoView({behavior:'smooth',block:'center'})}catch(_){}}})})();
+ f.addEventListener('input',async()=>{const c=dig(f.value);if(CLI.c||c.length!==11||c===ult||!cpfOk(c))return;ult=c;
+  const r=await post({acao:'cpf_360',cpf:c,pl:S.plano||''});if(!r||!r.achou||!r.c)return;
+  const ok=await preencheC(r.c);if(!ok)return;
+  box.innerHTML='<b>Você já é cliente da Univet!</b> Trouxemos os seus dados do cadastro. Confira e, se algo mudou, é só tocar no campo e corrigir.'+(r.planos_ativos>0&&r.planos_ativos<4?'<div style="margin-top:6px">Você já tem plano com a gente: este pet tem <b>5% de desconto</b> na mensalidade.</div>':'');box.classList.remove('oculto')})})();
 document.querySelectorAll('#clinica .galeria>div').forEach(g=>{g.style.cursor='pointer';g.title='Conheça a Univet Vitória';g.addEventListener('click',()=>window.open('https://www.univetvitoria.com.br/','_blank','noopener'))});
 
 // nome de quem enviou o link (colaborador logado no 360) – CEO 09/12/2026
