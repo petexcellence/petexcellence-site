@@ -84,6 +84,7 @@ ol.est{padding-left:20px}ol.est li{margin:8px 0;line-height:1.45}
     <p class="m" style="font-size:14px">Todo o material segue a identidade da marca e as regras de publicidade veterinária. Use sempre o material oficial: assim a sua divulgação fica bonita, correta e segura.</p>
   </div>
   <div class="abas"><button id="abCad">Quero ser afiliado</button><button id="abEnt" class="sec">Já sou afiliado · Entrar</button></div>
+  <p style="text-align:center;margin:-4px 0 10px"><a href="#equipe" id="abEq" style="color:var(--c);font-size:14px">Sou da equipe Univet · entrar com o login do 360</a></p>
 
   <div id="fCad" class="card">
     <h2>Cadastro de afiliado</h2>
@@ -129,6 +130,42 @@ ol.est{padding-left:20px}ol.est li{margin:8px 0;line-height:1.45}
     <div id="eMsg"></div>
     <button id="btEnt" style="width:100%">Receber o código</button>
   </div>
+  <div id="fEq" class="card oculto">
+    <h2>Equipe Univet · entrar</h2>
+    <p class="m" style="font-size:14px">Use o mesmo e-mail e senha do Univet 360. Daqui você manda o link do plano já preenchido para o cliente.</p>
+    <label>E-mail do 360</label><input id="qEmail" type="email" autocomplete="username">
+    <label>Senha do 360</label><input id="qSenha" type="password" autocomplete="current-password">
+    <label class="chk"><input type="checkbox" id="qLembrar" checked><span>Lembrar neste celular</span></label>
+    <div id="qMsg"></div>
+    <button id="btEq" style="width:100%">Entrar</button>
+  </div>
+</section>
+
+<section id="vEq" class="oculto">
+  <h1>Olá, <b id="qNome"></b>.</h1>
+  <p class="m" style="margin-top:0">Seu código de vendedora: <b id="qCod" style="color:var(--c)"></b>. Toda venda pelos links daqui fica no seu nome.</p>
+  <div class="card"><h2>Vender o plano</h2>
+    <div class="abas" style="margin-top:4px"><button id="qtCli">Cliente da Univet</button><button id="qtNovo" class="sec">Cliente novo</button><button id="qtPuro" class="sec">Só o link</button></div>
+    <div id="qpCli">
+      <label>Nome, CPF ou telefone do cliente</label><input id="qBusca" autocomplete="off" placeholder="Ex.: Maria Silva, 12345678900 ou 27999998888">
+      <div id="qRes"></div>
+    </div>
+    <div id="qpNovo" class="oculto">
+      <div class="l2"><div><label>Nome do cliente</label><input id="qnNome" autocomplete="off"></div><div><label>WhatsApp</label><input id="qnTel" inputmode="tel" autocomplete="off"></div></div>
+      <div class="l2"><div><label>E-mail (se souber)</label><input id="qnEmail" type="email" autocomplete="off"></div><div><label>Nome do pet</label><input id="qnPet" autocomplete="off"></div></div>
+      <label>Espécie</label><select id="qnEsp"><option>Cão</option><option>Gato</option></select>
+      <p class="m" style="font-size:13px">Só o que souber: o cliente completa o resto na página. Se ele já for da Univet, ao digitar o CPF a página traz os dados dele.</p>
+    </div>
+    <div id="qpPuro" class="oculto"><p class="m" style="font-size:14px">Link sem dados do cliente: ele preenche tudo e escolhe o plano.</p></div>
+    <div id="qPlBox"><label>Plano sugerido (o cliente pode trocar)</label><select id="qPlano"><option value="">Sem sugestão – o cliente escolhe</option><option>Blue</option><option>Gold</option><option selected>Platinum</option><option>Black</option></select></div>
+    <div id="qGerMsg"></div>
+    <button id="qGerar" style="width:100%;margin-top:12px">Gerar o link</button>
+    <div id="qLinkBox" class="oculto" style="margin-top:12px"><div class="link" id="qLink"></div>
+      <div class="redes"><button id="qWa">Enviar no WhatsApp</button><button id="qShare" class="sec">Compartilhar</button><button id="qCopia" class="sec">Copiar</button></div>
+      <p class="m" style="font-size:13px" id="qValido"></p></div>
+  </div>
+  <div class="card"><h2>Minhas vendas</h2><p class="m" style="font-size:13px;margin-top:0">Você também recebe um e-mail quando o cliente assina e quando o pagamento é confirmado.</p><div id="qVendas"><p class="m">Carregando…</p></div></div>
+  <p style="text-align:center"><button class="sec" id="qSair">Sair</button></p>
 </section>
 
 <section id="vArea" class="oculto">
@@ -167,5 +204,6 @@ ol.est{padding-left:20px}ol.est li{margin:8px 0;line-height:1.45}
   <p style="text-align:center"><button class="sec" id="btSair">Sair</button></p>
 </section>
 </div>
-<script src="assets/js/afiliado360.js?v=4" defer></script>
+<script src="assets/js/afiliado360.js?v=5" defer></script>
+<script src="assets/js/equipe360.js?v=1" defer></script>
 </body></html>
